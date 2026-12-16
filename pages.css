@@ -1,0 +1,638 @@
+/* Scope the host's own theme tokens to the selected drawers, never :root/body. */
+:is(
+  html[data-tui-pages~='world'] #WorldInfo,
+  html[data-tui-pages~='character'] #right-nav-panel,
+  html[data-tui-pages~='preset'] :is(#left-nav-panel, #completion_prompt_manager_popup),
+  html[data-tui-pages~='api'] #rm_api_block,
+  html[data-tui-pages~='settings'] :is(#user-settings-block, #Backgrounds),
+  html[data-tui-pages~='persona'] #PersonaManagement,
+  html[data-tui-pages~='context']
+    :is(#AdvancedFormatting, #floatingPrompt, #cfgConfig, #logprobsViewer, #summarize_container),
+  html[data-tui-pages~='extensions'] #rm_extensions_block,
+  html[data-tui-pages~='popup']
+    :is(dialog.popup:not(#tui-studio), #options, #extensionsMenu, .select2-dropdown),
+  html[data-tui-pages~='regex'] :is(#regex_container, #regex_editor_template)
+) {
+  --SmartThemeBodyColor: var(--tui-ink);
+  --SmartThemeEmColor: var(--tui-muted);
+  --SmartThemeQuoteColor: var(--tui-accent);
+  --SmartThemeBorderColor: var(--tui-linecolor);
+  --SmartThemeBlurTintColor: var(--tui-bg);
+  --SmartThemeShadowColor: transparent;
+  --mainFontFamily: var(--tui-ui);
+  --mainFontSize: var(--tui-base);
+  color-scheme: var(--tui-scheme);
+  background: var(--tui-paper);
+  color: var(--tui-ink);
+  font-family: var(--tui-ui);
+  font-size: var(--tui-base);
+  text-shadow: none;
+  box-shadow: var(--tui-shadow);
+  border: var(--tui-hair);
+  border-radius: var(--tui-round);
+  backdrop-filter: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tui-edge) transparent;
+  & :is(h3, h4, .drawer-header b, .standoutHeader) {
+    color: var(--tui-ink);
+    font-family: var(--tui-heading);
+    line-height: 1.45;
+  }
+  & :is(h3, .standoutHeader) {
+    font-size: 1.17em;
+    letter-spacing: 0.025em;
+  }
+  &
+    :is(.inline-drawer-header, .inline-drawer-header-pointer, .table-row, .standoutHeader):not(
+      .world_entry *
+    ) {
+    background: var(--tui-material);
+    color: var(--tui-ink);
+    border: var(--tui-hair);
+    border-radius: var(--tui-round);
+    min-height: 39px;
+    padding: 6px 10px;
+    margin-block: 3px;
+    box-shadow: none;
+  }
+  & :is(.inline-drawer-icon, .editor_maximize, .right_menu_button:not(.redWarningBG), a:not(.menu_button)) {
+    color: var(--tui-accent);
+    opacity: 1;
+  }
+  &
+    :is(
+      select,
+      textarea,
+      input:is([type='text'], [type='search'], [type='number'], [type='password'], [type='url']),
+      .select2-selection,
+      .text_pole
+    ):not(:where(.select2-search__field, .ufi-item *, #tavern_helper *, #lwb-settings-body *)) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 34px;
+    background: var(--tui-surface);
+    color: var(--tui-ink);
+    border: 1px solid color-mix(in srgb, var(--tui-edge) 100%, var(--tui-surface));
+    border-radius: min(10px, var(--tui-round));
+    box-shadow: none;
+    font-size: var(--tui-base);
+    line-height: 1.45;
+    vertical-align: middle;
+  }
+  & :is(input, textarea)::placeholder {
+    color: var(--tui-muted);
+    opacity: 1;
+  }
+  & :is(option, .select2-selection__rendered, .select2-selection__choice) {
+    color: var(--tui-ink);
+    background: var(--tui-surface);
+  }
+  & :is(.select2-results__option--highlighted, .select2-results__option--selected) {
+    color: var(--tui-ink);
+    background: var(--tui-wash);
+  }
+  & :is(input, select, textarea, button, .menu_button, [tabindex]):focus-visible {
+    outline: 2px solid var(--tui-accent);
+    outline-offset: 1px;
+  }
+  & input:is([type='checkbox'], [type='radio'], [type='range']) {
+    accent-color: var(--tui-accent);
+  }
+  & input[type='checkbox'] {
+    box-shadow: none;
+  }
+  &
+    .menu_button:not(
+      .redWarningBG,
+      .disabled,
+      .menu_button_disabled,
+      #tui-launch,
+      #lwb-settings-body *,
+      #tavern_helper *
+    ) {
+    background: var(--tui-wash);
+    color: var(--tui-ink);
+    border: var(--tui-hair);
+    box-shadow: none;
+    border-radius: min(10px, var(--tui-round));
+    text-shadow: none;
+  }
+  & .menu_button.redWarningBG,
+  & .popup-button-cancel.redWarningBG {
+    color: var(--tui-danger);
+    background-color: color-mix(in srgb, var(--tui-danger) 12%, var(--tui-surface)) !important;
+    border: 1px solid var(--tui-danger);
+  }
+  & :is(.popup-button-ok, .menu_button:hover:not(.disabled, .redWarningBG)) {
+    color: var(--tui-bg);
+    background: var(--tui-accent);
+  }
+  & :is(hr, .separator) {
+    border-color: var(--tui-linecolor);
+    opacity: 0.8;
+  }
+  & :is(.inline-drawer-content, fieldset) {
+    min-width: 0;
+  }
+  & :is(.range-block-counter, .tokenCounter, .tokenCounterDisplay, .world_entry_form_token_counter) {
+    font-variant-numeric: tabular-nums;
+    color: var(--tui-muted);
+  }
+  & :is(.notes, .description, .opacity50p):not(.disabled) {
+    color: var(--tui-muted);
+    opacity: 1;
+  }
+}
+html[data-tui-pages~='world'] #WorldInfo {
+  & #world_popup_entries_list {
+    padding-block: 3px 12px;
+  }
+  & .world_entry {
+    margin-bottom: 8px;
+    background: var(--tui-material);
+    border: var(--tui-hair);
+    border-radius: var(--tui-round);
+    box-shadow: var(--tui-shadow);
+  }
+  & .world_entry:has(.inline-drawer-icon.up) {
+    border-color: var(--tui-accent);
+  }
+  & .world_entry_form {
+    border: 0;
+    background: none;
+    padding: 5px;
+  }
+  & .world_entry_form > .inline-drawer > .inline-drawer-header {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    gap: 4px;
+  }
+  & .world_entry textarea[name='comment'] {
+    font-weight: 650;
+    line-height: 1.45;
+    color: var(--tui-ink);
+    background: transparent;
+    border-color: transparent;
+    padding: 5px 3px;
+  }
+  & .world_entry .killSwitch.fa-toggle-on {
+    color: var(--tui-accent);
+  }
+  & .world_entry .killSwitch.fa-toggle-off {
+    color: var(--tui-muted);
+  }
+  & .world_entry .delete_entry_button {
+    color: var(--tui-danger);
+  }
+  & .world_entry_edit textarea[name='content'] {
+    font: 400 max(16px, var(--tui-size)) / var(--tui-line) var(--tui-body);
+    padding: 10px;
+    min-height: min(38dvh, 340px);
+    resize: vertical;
+    background: var(--tui-bg);
+  }
+  & .world_entry_edit :is(.keyprimarytextpole, .keysecondarytextpole) {
+    min-height: 66px;
+    padding: 6px;
+  }
+  & .world_entry_edit .editor_maximize {
+    padding: 9px;
+    cursor: pointer;
+  }
+  & .world_entry_edit .world_entry_form_control {
+    min-width: 0;
+  }
+  & .world_entry_edit .world_entry_form_control > label {
+    font-size: 0.94em;
+    color: var(--tui-muted);
+  }
+  & .world_entry_edit [name='contentAndCharFilterBlock'] label > small > span {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  & .world_entry_edit [name='contentAndCharFilterBlock'] label > small > span > div {
+    flex-flow: row wrap;
+    gap: 6px;
+  }
+  & .world_entry_edit [name='contentAndCharFilterBlock'] label > small > span > div > div {
+    flex-flow: row wrap;
+    gap: 6px;
+  }
+  & .world_entry_form_control :is(input[type='number'], select) {
+    font-variant-numeric: tabular-nums;
+  }
+  & #world_popup :is(#world_popup_new, #world_create_button) {
+    color: var(--tui-bg);
+    background: var(--tui-accent);
+  }
+  & #world_popup > .flex-container > .menu_button {
+    min-width: 32px;
+    min-height: 34px;
+  }
+}
+html[data-tui-expand] #WorldInfo .world_entry_edit textarea[name='content'] {
+  min-height: 65dvh;
+}
+@media (max-width: 700px) {
+  html[data-tui-pages~='world'] #WorldInfo {
+    padding: 8px;
+    & #world_popup > .flex-container {
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-block: 5px;
+    }
+    & #world_popup > div:has(#world_editor_select) > .select2 {
+      flex: 1 1 46%;
+      min-width: 120px;
+    }
+    & #world_popup > div:has(#world_popup_new) :is(select, input[type='search']) {
+      flex: 1 1 36%;
+      min-width: 100px;
+    }
+    & .world_entry_form > .inline-drawer > .inline-drawer-header {
+      display: grid;
+      grid-template-columns: 1fr repeat(3, 36px);
+      align-items: center;
+    }
+    & .world_entry_form > .inline-drawer > .inline-drawer-header > .world_entry_thin_controls {
+      grid-column: 1/-1;
+      grid-row: 1;
+      min-width: 0;
+      gap: 2px;
+      display: flex;
+    }
+    &
+      .world_entry_form
+      > .inline-drawer
+      > .inline-drawer-header
+      > .world_entry_thin_controls
+      > div.flex-container {
+      flex: 1;
+      min-width: 0;
+    }
+    & .world_entry_form > .inline-drawer > .inline-drawer-header > .menu_button {
+      min-width: 34px;
+      min-height: 34px;
+    }
+    & .world_entry_form > .inline-drawer > .inline-drawer-header > .move_entry_button {
+      grid-column: 2;
+    }
+    & .world_entry_form > .inline-drawer > .inline-drawer-header > .drag-handle {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    &
+      .world_entry_form
+      > .inline-drawer:has(> .inline-drawer-header > .world_entry_thin_controls > .inline-drawer-icon.down)
+      > .inline-drawer-header
+      > .menu_button {
+      display: none;
+    }
+    &
+      .world_entry_form
+      > .inline-drawer:has(> .inline-drawer-header > .world_entry_thin_controls > .inline-drawer-icon.down)
+      > .inline-drawer-header
+      .WIEnteryHeaderControls {
+      display: none;
+    }
+    &
+      .world_entry_form
+      > .inline-drawer:has(> .inline-drawer-header > .world_entry_thin_controls > .inline-drawer-icon.down)
+      > .inline-drawer-header:has(.drag-handle:not([style*='display: none'])) {
+      grid-template-columns: 1fr 32px;
+    }
+    &
+      .world_entry_form
+      > .inline-drawer:has(> .inline-drawer-header > .world_entry_thin_controls > .inline-drawer-icon.down)
+      > .inline-drawer-header
+      > .drag-handle {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    &
+      .world_entry_form
+      > .inline-drawer:has(> .inline-drawer-header > .world_entry_thin_controls > .inline-drawer-icon.down)
+      > .inline-drawer-header:has(.drag-handle:not([style*='display: none']))
+      > .world_entry_thin_controls {
+      grid-column: 1;
+    }
+    & .WIEntryTitleAndStatus {
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 100%;
+      gap: 0;
+    }
+    & .WIEntryTitleAndStatus > div {
+      min-width: 0;
+    }
+    & .WIEntryTitleAndStatus > select {
+      max-width: 52px;
+    }
+    & .WIEnteryHeaderControls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      min-width: 0;
+      gap: 5px;
+    }
+    & .WIEnteryHeaderControls [name='PositionBlock'] {
+      grid-column: 1/-1;
+      max-width: none;
+      width: auto;
+    }
+    & .WIEnteryHeaderControls .world_entry_form_control {
+      min-width: 0;
+      max-width: none;
+    }
+    & .WIEnteryHeaderControls [name='position'] {
+      width: 100%;
+    }
+    & .world_entry_thin_controls > :is(.inline-drawer-toggle, .killSwitch) {
+      padding: 10px 4px;
+      min-width: 34px;
+      min-height: 40px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    & .world_entry_edit > .flex-container {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    &
+      .world_entry_edit
+      > .flex-container
+      > :is(.keyprimary, .keysecondary, [name='contentAndCharFilterBlock'], .commentContainer) {
+      grid-column: 1/-1;
+    }
+    & .world_entry_edit > .WIEntryContentAndMemo {
+      display: flex;
+      flex-flow: column;
+    }
+    & .world_entry_edit > .flex-container > .world_entry_form_control {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+}
+html[data-tui-pages~='character'] #right-nav-panel :is(.character_select, .group_select),
+html[data-tui-pages~='persona'] #PersonaManagement .avatar-container,
+html[data-tui-pages~='popup'] dialog.popup .select_chat_block,
+html[data-tui-pages~='preset'] #completion_prompt_manager .completion_prompt_manager_prompt,
+html[data-tui-pages~='regex'] #regex_container .regex-script-label {
+  background: var(--tui-material);
+  padding: 8px;
+  border: var(--tui-hair);
+  border-radius: var(--tui-round);
+  margin-block: 3px;
+  box-shadow: var(--tui-shadow);
+}
+html[data-tui-pages~='character'] #right-nav-panel :is(#description_textarea, #firstmessage_textarea),
+html[data-tui-pages~='persona'] #persona_description,
+html[data-tui-pages~='preset'] #completion_prompt_manager_popup textarea,
+html[data-tui-pages~='context'] #floatingPrompt textarea {
+  min-height: min(28dvh, 240px);
+  line-height: 1.65;
+  padding: 9px;
+}
+html[data-tui-pages~='preset'] #left-nav-panel :is(.range-block, .completion_prompt_manager_prompt) {
+  padding-block: 5px;
+  row-gap: 5px;
+}
+html[data-tui-pages~='regex']
+  #regex_editor_template
+  :is(.find_regex, .regex_replace_string, .regex_trim_strings, #regex_test_input, #regex_test_output) {
+  font: 400 max(14px, var(--tui-base)) / 1.65 var(--tui-code);
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+html[data-tui-pages~='regex'] #regex_editor_template .regex_replace_string {
+  min-height: 22dvh;
+}
+html[data-tui-pages~='extensions'] #rm_extensions_block #extensions_settings > div.inline-drawer,
+html[data-tui-pages~='extensions'] #rm_extensions_block .extension_container {
+  min-width: 0;
+}
+html[data-tui-pages~='api'] #rm_api_block .range-block,
+html[data-tui-pages~='settings'] #user-settings-block .range-block {
+  gap: 6px;
+  padding-block: 4px;
+}
+html[data-tui-pages~='popup'] dialog.popup .popup-content {
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+html[data-tui-pages~='popup'] dialog.popup .popup-button {
+  min-height: 42px;
+  padding-inline: 14px;
+}
+html[data-tui-pages~='popup'] dialog.popup .select_chat_block_mes {
+  color: var(--tui-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html[data-tui-pages~='popup'] dialog.popup::backdrop {
+  background: #08101d70;
+  backdrop-filter: none;
+}
+@media (max-width: 700px) {
+  html[data-tui-pages~='extensions'] #rm_extensions_block :is(#extensions_settings, #extensions_settings2) {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  html[data-tui-pages~='api'] #rm_api_block :is(.text_pole, select),
+  html[data-tui-pages~='settings'] #user-settings-block select {
+    max-width: 100%;
+    min-width: 0;
+  }
+  html[data-tui-pages~='popup'] dialog.popup {
+    max-width: calc(100dvw - 12px);
+    max-height: calc(var(--tui-vh, 100dvh) - 16px);
+  }
+  html[data-tui-pages~='preset'] #completion_prompt_manager_list {
+    padding-inline: 0;
+    overflow-x: auto;
+  }
+}
+/* Plugin-owned panels: opt-in per surface. Never theme nested Chat/iframe internals. */
+html[data-tui-pages~='parallel'] :is(#pt-panel, #pt-picker) {
+  border: var(--tui-hair);
+  box-shadow: var(--tui-shadow);
+  max-width: calc(100dvw - 8px);
+}
+html[data-tui-pages~='parallel'] #pt-panel :is(.pt-status, .pt-muted, .pt-diagnostic-text) {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+html[data-tui-pages~='helper'] #tavern_helper,
+html[data-tui-pages~='white'] #lwb-settings-body,
+html[data-tui-pages~='twin'] .ufi-view {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-tui-pages~='white'] #lwb-settings-body .lwb-group {
+  border: var(--tui-hair);
+  border-radius: var(--tui-round);
+  margin-block: 6px;
+}
+html[data-tui-pages~='white'] #lwb-settings-body .lwb-actions,
+html[data-tui-pages~='twin'] .ufi-item .ufi-item-main {
+  gap: 6px;
+  min-width: 0;
+}
+html[data-tui-pages~='helper'] #tavern_helper .inline-drawer-header {
+  min-height: 42px;
+}
+html[data-tui-pages~='cards']
+  #chat
+  .mes_text
+  :is(.oracle-panel, .st_custom_reasoning, .ny-field-row, .feat-grid, .tg-corner) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-tui-pages~='cards'] #chat .mes_text :is(.feat-btn, .ny-pill) {
+  white-space: normal;
+  min-height: 36px;
+}
+
+html[data-tui-pages~='preset'] #left-nav-panel .scrollableInner {
+  padding-top: 22px;
+}
+html[data-tui-pages~='settings'] #user-settings-block h4 {
+  background: var(--tui-material);
+  padding: 7px 10px;
+}
+html[data-tui-pages~='extensions'] #tui-launch {
+  background: var(--tui-accent);
+  color: var(--tui-bg);
+  border: 0;
+  border-radius: var(--tui-round);
+  font: 650 var(--tui-base) system-ui;
+}
+html[data-tui-pages~='world'] #WorldInfo .world_entry_form .inline-drawer-icon,
+html[data-tui-pages~='world'] #WorldInfo .menu_button,
+html[data-tui-pages~='preset'] #left-nav-panel .menu_button {
+  filter: none;
+}
+html[data-tui-pages~='world'] #WorldInfo #world_popup .world_entry_edit [name='keywordsAndLogicBlock'],
+html[data-tui-pages~='world'] #WorldInfo #world_popup .world_entry_edit [name='perEntryOverridesBlock'] {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  html[data-tui-pages~='world'] #WorldInfo #world_popup {
+    & .world_entry_edit [name='keywordsAndLogicBlock'] {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    &
+      .world_entry_edit
+      [name='keywordsAndLogicBlock']
+      > .world_entry_form_control:not(.keyprimary, .keysecondary) {
+      flex-flow: row;
+      gap: 12px;
+      align-items: center;
+    }
+    & .world_entry_edit [name='keywordsAndLogicBlock'] .world_entry_form_control {
+      align-items: stretch;
+    }
+    & .world_entry_edit [name='perEntryOverridesBlock'] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      order: 1;
+      gap: 8px;
+    }
+    & .world_entry_edit [name='perEntryOverridesBlock'] > div {
+      max-width: 100%;
+    }
+    & .world_entry_edit [name='contentAndCharFilterBlock'] {
+      flex-flow: column;
+    }
+    & .world_entry_edit textarea[name='content'] {
+      width: 100%;
+    }
+    & .world_entry_edit > .flex-container > :not(.world_entry_form_control) {
+      min-width: 0;
+    }
+    & > div:has(#world_editor_select) {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center;
+      row-gap: 6px;
+    }
+    &
+      > div:has(#world_editor_select)
+      > :is(.select2, #world_editor_select:not(.select2-hidden-accessible)) {
+      grid-column: 3/-1;
+      width: 100% !important;
+      min-width: 0;
+    }
+    & > div:has(#world_editor_select) > small {
+      text-align: center;
+    }
+    & > div:has(#world_editor_select) > .menu_button {
+      width: 100%;
+      min-height: 36px;
+    }
+    & > div:has(#world_popup_new) {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
+    & > div:has(#world_popup_new) > .menu_button {
+      width: 100%;
+    }
+    & > div:has(#world_popup_new) > :is(input[type='search'], select) {
+      grid-row: 2;
+      grid-column: span 3;
+      width: 100%;
+    }
+    & .world_entry .WIEntryTitleAndStatus textarea {
+      border: 1px solid transparent;
+      background: none;
+    }
+    & .world_entry .WIEntryTitleAndStatus textarea:focus {
+      border-color: var(--tui-accent);
+    }
+  }
+}
+html[data-tui-pages~='preset'] #left-nav-panel input[type='range'],
+html[data-tui-pages~='settings'] #user-settings-block input[type='range'] {
+  filter: none;
+  background: var(--tui-edge);
+  box-shadow: none;
+  margin-bottom: 7px;
+  --SmartThemeCheckboxTickColor: var(--tui-surface);
+  --SmartThemeBodyColor: var(--tui-accent);
+}
+
+html[data-tui-pages~='world'] #WorldInfo #world_info_pagination {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html[data-tui-pages~='world'] #WorldInfo .world_entry_edit [name='keywordsAndLogicBlock'] label {
+  white-space: nowrap;
+}
+html[data-tui-pages~='world'] #WorldInfo .world_entry_edit [name='keywordsAndLogicBlock'] select {
+  flex: 1;
+}
+html[data-tui-pages~='world']
+  #WorldInfo
+  #world_popup_entries_list
+  .world_entry_edit
+  textarea[name='content'] {
+  min-height: min(38dvh, 340px);
+}
+html[data-tui-expand] #WorldInfo #world_popup_entries_list .world_entry_edit textarea[name='content'] {
+  min-height: 65dvh;
+}

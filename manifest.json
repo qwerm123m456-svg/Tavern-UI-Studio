@@ -1,0 +1,10 @@
+{
+  "display_name": "Tavern UI Studio · 拾光",
+  "loading_order": 180,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "Tavern UI Studio",
+  "version": "1.0.0",
+  "auto_update": false
+}

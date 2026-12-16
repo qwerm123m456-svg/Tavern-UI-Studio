@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "current": {
+    "theme": "plain",
+    "navigation": "dual",
+    "edition": "paper",
+    "layout": "full",
+    "format": "novel",
+    "turn": "scroll",
+    "size": 18,
+    "line": 1.8,
+    "gutter": 6
+  },
+  "stars": ["plain", "chronicle"],
+  "saved": [
+    {"name": "夜晚对白", "value": {"edition": "scene", "theme": "reverie", "mode": "dark", "format": "bubble"}}
+  ]
+}

@@ -1,0 +1,498 @@
+@font-face {
+  font-family: 'TUI WenKai';
+  src: url('./LXGWWenKaiLite-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+/* No external resources or body reset. Keep host interactions and native focus. */
+html[data-tui] {
+  --tui-linecolor: color-mix(in srgb, var(--tui-edge) 36%, var(--tui-surface));
+  --tui-wash: color-mix(in srgb, var(--tui-accent) 10%, var(--tui-surface));
+  --tui-paper: var(--tui-bg);
+  --tui-material: var(--tui-surface);
+  --tui-hair: 1px solid var(--tui-linecolor);
+}
+html[data-tui='aurora'] {
+  --tui-paper:
+    radial-gradient(ellipse at 94% 3%, #9a75ee35, transparent 58%),
+    radial-gradient(ellipse at 0 86%, #32ace32b, transparent 55%), var(--tui-bg);
+  --tui-material: linear-gradient(120deg, var(--tui-surface), var(--tui-wash));
+}
+html[data-tui='chronicle'] {
+  --tui-hair: 1px solid color-mix(in srgb, var(--tui-accent) 31%, transparent);
+  --tui-material: linear-gradient(100deg, var(--tui-surface), var(--tui-bg));
+}
+html[data-tui='reverie'] {
+  --tui-paper:
+    radial-gradient(circle at 96% 0%, #ed83bb2e, transparent 38%),
+    linear-gradient(150deg, var(--tui-bg) 50%, color-mix(in srgb, #a48df0 14%, var(--tui-bg)));
+}
+html[data-tui='nocturne'] {
+  --tui-hair: 1px solid color-mix(in srgb, var(--tui-accent) 29%, transparent);
+  --tui-material: linear-gradient(
+    105deg,
+    var(--tui-surface),
+    color-mix(in srgb, var(--tui-bg) 45%, var(--tui-surface))
+  );
+}
+html[data-tui-speed='reduced'] {
+  --tui-paper: var(--tui-bg);
+  --tui-material: var(--tui-surface);
+}
+html[data-tui-chat] :is(#chat, #send_form, #top-bar, #top-settings-holder > .drawer > .drawer-toggle) {
+  --SmartThemeBodyColor: var(--tui-ink);
+  --SmartThemeQuoteColor: var(--tui-speech);
+  --SmartThemeEmColor: var(--tui-muted);
+  --SmartThemeBorderColor: var(--tui-linecolor);
+  --SmartThemeUnderlineColor: var(--tui-accent);
+  --SmartThemeShadowColor: transparent;
+  color: var(--tui-ink);
+  text-shadow: none;
+  color-scheme: var(--tui-scheme);
+}
+html[data-tui-chat] :is(#top-bar, #form_sheld) {
+  background: var(--tui-surface);
+  box-shadow: var(--tui-shadow);
+  border: 0;
+  backdrop-filter: none;
+}
+html[data-tui-chat] #top-settings-holder .drawer-toggle > .drawer-icon {
+  color: var(--tui-muted);
+  font-size: min(5.1vw, 22px);
+  opacity: 1;
+  text-shadow: none;
+}
+html[data-tui-chat] #top-settings-holder .drawer-toggle > .openIcon {
+  color: var(--tui-accent);
+  box-shadow: inset 0 -2px var(--tui-accent);
+}
+html[data-tui-chat] #chat {
+  background: var(--tui-paper);
+  border: 0;
+  backdrop-filter: none;
+  gap: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tui-edge) transparent;
+}
+html[data-tui-image] #chat {
+  background:
+    linear-gradient(color-mix(in srgb, var(--tui-bg) var(--tui-opacity), transparent) 0 100%),
+    var(--tui-photo) center / cover,
+    var(--tui-bg);
+}
+html[data-tui-chat] #chat > .mes:not(.smallSysMes) {
+  --mes-right-spacing: 0px;
+  --avatar-base-width: var(--tui-av);
+  --avatar-base-height: var(--tui-av);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  align-items: flex-start;
+  padding: var(--tui-gap) var(--tui-pad);
+  border: 0;
+  border-bottom: var(--tui-hair);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 0;
+  & > .mesAvatarWrapper {
+    width: var(--tui-av);
+    flex: none;
+    padding: 0;
+    margin: 0;
+    align-self: flex-start;
+    text-align: center;
+    color: var(--tui-muted);
+    font-size: 11px;
+  }
+  & > .mesAvatarWrapper .avatar {
+    width: var(--tui-av);
+    height: var(--tui-av);
+    min-width: 0;
+    box-shadow: none;
+    outline: 1px solid var(--tui-linecolor);
+    outline-offset: 1px;
+    opacity: 1;
+  }
+  & > .mesAvatarWrapper .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none;
+  }
+  & > .mes_block {
+    padding: 0;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+  & > .mes_block > .ch_name {
+    min-height: max(var(--tui-av), 38px);
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 0 0 4px;
+    line-height: 1.3;
+    color: var(--tui-ink);
+    font: 500 var(--tui-base) / 1.3 var(--tui-ui);
+  }
+  & > .mes_block > .ch_name > div:first-child {
+    min-width: min(108px, 100%);
+    overflow-wrap: anywhere;
+  }
+  & .name_text {
+    font-weight: 650;
+    color: var(--tui-accent);
+    font-size: 1em;
+  }
+  & .timestamp,
+  & .mes_generation_info {
+    font-size: max(11px, 0.77em);
+    font-variant-numeric: tabular-nums;
+    opacity: 1;
+    color: var(--tui-muted);
+    font-weight: 400;
+  }
+  & :is(.mes_buttons, .mes_edit_buttons, .extraMesButtons) {
+    max-width: 100%;
+    gap: 2px;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  & .mes_button,
+  & .extraMesButtons > div {
+    min-width: 34px;
+    min-height: 34px;
+    line-height: 34px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--tui-muted);
+    opacity: 0.92;
+  }
+  & > .mes_block > .mes_text {
+    padding: 0;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    color: var(--tui-ink);
+    overflow-wrap: anywhere;
+    text-shadow: none;
+  }
+  & > .mes_block > .mes_text > :is(p, blockquote, h1, h2, h3, ul, ol, pre):last-child {
+    margin-bottom: 0;
+  }
+  & > .mes_block > .mes_text > :is(p, blockquote, h1, h2, h3, ul, ol, pre):first-child {
+    margin-top: 0;
+  }
+  & > .mes_block > .mes_text :is(pre, table) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  & > .mes_block > .mes_text table {
+    display: block;
+    width: fit-content;
+  }
+  & > .mes_block > .mes_text :is(img, video, iframe, svg) {
+    max-width: 100%;
+  }
+  & > .mes_block > .mes_text :is(a:not([class]), summary:not([class])) {
+    color: var(--tui-accent);
+  }
+  & > .mes_block > .mes_text > details:not([class]) {
+    background: var(--tui-material);
+    border: var(--tui-hair);
+    border-radius: var(--tui-round);
+    padding: 7px 12px;
+    font-size: 0.9em;
+  }
+  & > .mes_block > .mes_text > blockquote {
+    border: 0;
+    border-inline-start: 3px solid var(--tui-accent);
+    padding: 5px 12px;
+    margin-inline: 0;
+    color: var(--tui-quote);
+    background: var(--tui-wash);
+    font-size: 0.94em;
+  }
+  & .mes_reasoning_details {
+    color: var(--tui-muted);
+    background: var(--tui-surface);
+    border: var(--tui-hair);
+    border-radius: var(--tui-round);
+  }
+  & textarea.edit_textarea {
+    background: var(--tui-surface);
+    color: var(--tui-ink);
+    line-height: var(--tui-line);
+    border: 1px solid var(--tui-edge);
+  }
+  & > .swipe_left {
+    left: var(--tui-pad);
+    bottom: 4px;
+  }
+  & > .swipeRightBlock {
+    right: var(--tui-pad);
+    bottom: 3px;
+    flex-flow: row-reverse;
+    align-items: center;
+  }
+  & :is(.swipe_right, .swipe_left) {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+    color: var(--tui-accent);
+  }
+  & .swipes-counter {
+    color: var(--tui-muted);
+    font-variant-numeric: tabular-nums;
+    opacity: 1;
+  }
+}
+html[data-tui-chat] body:not(.hideAllSwipeButtons) #chat > .mes:is(.last_mes, .swipes_visible),
+html[data-tui-chat] body.swipeAllMessages #chat > .mes:not(.smallSysMes) {
+  padding-bottom: 46px;
+}
+html[data-tui-avatar='top'] #chat > .mes:not(.smallSysMes) {
+  & > .mesAvatarWrapper {
+    position: absolute;
+    inset-inline-start: var(--tui-pad);
+    top: var(--tui-gap);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: auto;
+  }
+  & > .mes_block > .ch_name {
+    padding-inline-start: calc(var(--tui-av) + 10px);
+  }
+}
+/* If native metadata is enabled use an in-flow flex header instead of overlaying counters. */
+html[data-tui-avatar='top']
+  body:is(:not(.no-timer), :not(.no-mesIDDisplay), :not(.no-tokenCount))
+  #chat
+  > .mes:not(.smallSysMes) {
+  & > .mesAvatarWrapper {
+    position: static;
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & > .mesAvatarWrapper .avatar {
+    flex: none;
+  }
+  flex-wrap: wrap;
+  & > .mes_block {
+    flex-basis: 100%;
+  }
+  & > .mes_block > .ch_name {
+    padding: 0;
+  }
+}
+html[data-tui-avatar='side'] #chat > .mes:not(.smallSysMes) > .mes_block {
+  padding-inline-start: 9px;
+}
+html[data-tui-avatar='none'] #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper {
+  display: none;
+}
+html[data-tui-typo] #chat > .mes > .mes_block > .mes_text {
+  font: var(--tui-weight) var(--tui-size) / var(--tui-line) var(--tui-body);
+  letter-spacing: var(--tui-track);
+  line-break: auto;
+  word-break: normal;
+  & > p {
+    margin-block: 0 var(--tui-para);
+    text-indent: var(--tui-indent);
+  }
+  & > :is(h1, h2, h3, h4) {
+    font-family: var(--tui-heading);
+    font-size: calc(1em * var(--tui-scale));
+    line-height: 1.45;
+    margin-block: 0.6em 0.4em;
+    color: var(--tui-ink);
+  }
+  & :is(code, pre) {
+    font-family: var(--tui-code);
+    font-size: 0.94em;
+    line-height: 1.55;
+    letter-spacing: normal;
+    text-indent: 0;
+  }
+  & > p q,
+  & > q {
+    color: var(--tui-speech);
+    font-family: var(--tui-dialogue);
+  }
+  & > p em {
+    color: var(--tui-muted);
+  }
+}
+html[data-tui-chat][data-tui='chronicle'] #chat > .mes:not(.smallSysMes) {
+  border-bottom-style: dashed;
+}
+html[data-tui-chat][data-tui='nocturne'] #chat .ch_name .name_text:before {
+  content: '◇ ';
+  font-weight: 400;
+}
+html[data-tui-chat][data-tui='reverie'] #chat .ch_name .name_text {
+  background: var(--tui-wash);
+  border-radius: 20px;
+  padding: 3px 9px;
+}
+html[data-tui-chat][data-tui='aurora'] #chat .ch_name .name_text {
+  text-shadow: 0 1px 10px #87cefa44;
+}
+html[data-tui-format='bubble'] #chat > .mes:not(.smallSysMes) {
+  border: 0;
+  padding-block-start: var(--tui-gap);
+  & > .mes_block > .mes_text {
+    padding: 8px 12px;
+    background: var(--tui-material);
+    border-radius: 3px var(--tui-round) var(--tui-round);
+    box-shadow: var(--tui-shadow);
+  }
+  &[is_user='true'] > .mes_block > .mes_text {
+    background: var(--tui-wash);
+    border-radius: var(--tui-round) 3px var(--tui-round) var(--tui-round);
+  }
+}
+html[data-tui-tools='always'] #chat .mes .mes_buttons {
+  opacity: 1;
+}
+html[data-tui-tools='quiet'] #chat .mes:not(:hover, :focus-within) .mes_buttons {
+  opacity: 0.48;
+}
+html[data-tui-chat] #send_form {
+  background: var(--tui-surface);
+  border: 0;
+  border-top: var(--tui-hair);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+}
+html[data-tui-chat] #send_form #send_textarea {
+  color: var(--tui-ink);
+  background: var(--tui-bg);
+  border: var(--tui-hair);
+  border-radius: var(--tui-round);
+  padding: 9px;
+  line-height: 1.5;
+  font: 400 max(16px, var(--tui-base)) / 1.5 var(--tui-ui);
+  min-width: 0;
+  max-height: min(32dvh, 240px);
+}
+html[data-tui-chat] #send_form #send_textarea.tt-chat-input--has-expand {
+  padding-right: calc(var(--tt-chat-input-expand-hit-size, 24px) + 6px);
+}
+html[data-tui-chat] #send_textarea::placeholder {
+  color: var(--tui-muted);
+  opacity: 1;
+}
+html[data-tui-chat] #send_form :is(#options_button, #extensionsMenuButton, #send_but, #mes_stop) {
+  color: var(--tui-accent);
+  font-size: 20px;
+  opacity: 1;
+  min-width: 38px;
+  min-height: 40px;
+  line-height: 40px;
+  text-align: center;
+}
+html[data-tui-chat] #send_form #mes_stop {
+  color: var(--tui-danger);
+}
+html[data-tui-chat] #chat [data-tui-fix='light'] {
+  color: white !important;
+}
+html[data-tui-chat] #chat [data-tui-fix='dark'] {
+  color: black !important;
+}
+html[data-tui-layout='focus'] :is(#top-settings-holder, #top-bar) {
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-tui-layout='focus'] #sheld {
+  top: 0;
+  height: var(--doc-height);
+  max-height: var(--doc-height);
+}
+#tui-exit {
+  flex: none;
+  margin: 2px;
+  padding: 4px 9px;
+  min-height: 42px;
+  color: var(--tui-accent);
+  border: var(--tui-hair);
+  border-radius: var(--tui-round);
+  background: var(--tui-wash);
+  font: 600 13px var(--tui-ui);
+  cursor: pointer;
+}
+@media (max-width: 1000px) {
+  html[data-tui-chat] #sheld {
+    box-sizing: border-box;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--tui-bg);
+  }
+  html[data-tui-chat] #chat > .mes:not(.smallSysMes) :is(.mes_button, .extraMesButtons > div) {
+    min-width: 38px;
+    min-height: 38px;
+    line-height: 38px;
+  }
+  html[data-tui-chat] #top-settings-holder > .drawer > .drawer-toggle {
+    min-height: 34px;
+  }
+  html[data-tui-layout='focus'] #sheld {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  html[data-tui-keyboard] #sheld {
+    max-height: calc(var(--tui-vh) - var(--topBarBlockSize));
+  }
+  html[data-tui-keyboard][data-tui-layout='focus'] #sheld {
+    max-height: var(--tui-vh);
+  }
+}
+@media (min-width: 1001px) {
+  html[data-tui-chat] #chat > .mes:not(.smallSysMes) {
+    max-width: min(100%, max(720px, 46em));
+    padding-inline: max(16px, var(--tui-pad));
+  }
+  html[data-tui-avatar='top'] #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper {
+    inset-inline-start: max(16px, var(--tui-pad));
+  }
+}
+html[data-tui-chat] :is(#top-bar, #send_form) {
+  --SmartThemeBlurTintColor: var(--tui-surface);
+}
+html[data-tui-chat] #chat .mes .mes_button,
+html[data-tui-chat] #top-settings-holder .drawer-toggle > .drawer-icon {
+  filter: none;
+}
+html[data-tui-chat] #send_form #send_textarea {
+  min-height: 42px;
+  overflow-y: auto;
+  padding: 8px;
+  align-self: center;
+}
+html[data-tui-chat] #send_form #send_textarea::placeholder {
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+html[data-tui-chat] #top-settings-holder > .drawer > .drawer-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

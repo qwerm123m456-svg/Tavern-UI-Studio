@@ -1,0 +1,547 @@
+html[data-tui='obsidian'] {
+  --tui-art: url(art/obsidian.svg);
+}
+html[data-tui='aurora'] {
+  --tui-art: url(art/aurora.svg);
+}
+html[data-tui='chronicle'] {
+  --tui-art: url(art/chronicle.svg);
+}
+html[data-tui='reverie'] {
+  --tui-art: url(art/reverie.svg);
+}
+html[data-tui='nocturne'] {
+  --tui-art: url(art/nocturne.svg);
+}
+html[data-tui='porcelain'] {
+  --tui-art: url(art/porcelain.svg);
+}
+#tui-head,
+#tui-manage {
+  display: none;
+}
+html[data-tui-tools='quiet'] #chat .mes:not(:hover, :focus-within) .mes_buttons {
+  opacity: 1;
+}
+html[data-tui-tools='quiet']
+  #chat
+  .mes:not(.smallSysMes)
+  .ch_name:has(.extraMesButtonsHint:not([style*='display: none'])):not(:has(.extraMesButtons.visible)) {
+  & .mes_buttons > .mes_edit,
+  & .timestamp,
+  & .mes_generation_info {
+    display: none;
+  }
+  & .mes_buttons .extraMesButtonsHint {
+    color: var(--tui-muted);
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+}
+html[data-tui-chat] #chat > .mes:not(.smallSysMes) {
+  & > .mes_block > .ch_name {
+    padding-inline-end: 2px;
+    margin-bottom: 6px;
+  }
+  & .ch_name .name_text {
+    font-size: 1.08em;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+  & > .mesAvatarWrapper .avatar {
+    outline: 1px solid color-mix(in srgb, var(--tui-accent) 55%, var(--tui-surface));
+    outline-offset: 2px;
+  }
+  &[is_user='true'] .ch_name .name_text {
+    color: var(--tui-speech);
+  }
+  &[is_user='true'] > .mesAvatarWrapper .avatar {
+    outline-color: var(--tui-speech);
+  }
+  & > .mes_block > .mes_text > details:not([class]) {
+    padding: 7px 13px;
+    border-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--tui-linecolor);
+  }
+  & > .mes_block > .mes_text > details:not([class]) > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    min-height: 30px;
+    font-size: 0.93em;
+    cursor: pointer;
+  }
+  & > .mes_block > .mes_text > details:not([class]) > summary:after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+    margin-right: 6px;
+  }
+  & > .mes_block > .mes_text > details[open]:not([class]) > summary:after {
+    transform: rotate(225deg);
+  }
+  & > .mes_block > .mes_text > blockquote {
+    border: 0;
+    border-radius: 3px var(--tui-round) var(--tui-round) 3px;
+    box-shadow: inset 3px 0 var(--tui-accent);
+    padding: 7px 13px;
+    margin-block: 10px;
+    font-size: 0.91em;
+    letter-spacing: 0.03em;
+  }
+  & > .mes_block > .mes_text > blockquote p {
+    margin-block: 0;
+  }
+}
+html[data-tui-chat]:not([data-tui-format='bubble']) #chat > .mes:not(.smallSysMes) {
+  border-bottom: 0;
+  background-image: linear-gradient(90deg, transparent, var(--tui-linecolor) 14% 86%, transparent);
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 1px;
+}
+html[data-tui-chat] #send_form {
+  padding: 6px;
+  box-shadow: 0 -4px 24px #0614220a;
+}
+html[data-tui-chat] #send_form #send_but {
+  background: var(--tui-accent);
+  color: var(--tui-bg);
+  border-radius: 50%;
+  font-size: 16px;
+  width: 40px;
+  height: 40px;
+  filter: none;
+  box-shadow: none;
+}
+html[data-tui-chat] #send_form #send_textarea {
+  padding-inline: 13px;
+  border-radius: min(22px, calc(var(--tui-round) + 8px));
+  border-color: var(--tui-linecolor);
+  resize: none;
+}
+html[data-tui-chat] #send_form :is(#options_button, #extensionsMenuButton) {
+  font-size: 17px;
+  color: var(--tui-muted);
+  filter: none;
+}
+html[data-tui-chat] #nonQRFormItems {
+  align-items: center;
+}
+html[data-tui-chat] #tui-exit {
+  border: 0;
+  font-size: 14px;
+  min-width: 42px;
+  min-height: 40px;
+  line-height: 1.2;
+  padding: 2px;
+}
+html[data-tui-chat][data-tui-art]:not([data-tui-image]) #chat {
+  background:
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--tui-bg) 0%, transparent) 0%,
+        var(--tui-bg) 29%,
+        color-mix(in srgb, var(--tui-bg) 95%, transparent) 59%,
+        color-mix(in srgb, var(--tui-bg) 79%, transparent) 100%
+      )
+      bottom center/100% clamp(275px, 48dvh, 610px) no-repeat,
+    var(--tui-art) 72% bottom/auto clamp(190px, 34dvh, 420px) no-repeat,
+    var(--tui-paper);
+}
+html[data-tui-chat][data-tui='chronicle'] #chat > .mes > .mes_block > .mes_text > :is(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+html[data-tui-chat][data-tui='nocturne'] #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper .avatar {
+  border-radius: 5px;
+  transform: rotate(-3deg);
+}
+html[data-tui-chat][data-tui='nocturne'] #chat > .mes > .mes_block > .mes_text > blockquote {
+  border-block: 1px solid var(--tui-linecolor);
+  box-shadow: none;
+  text-align: center;
+}
+html[data-tui-chat][data-tui='reverie'] #chat .ch_name .name_text:after {
+  content: '  ✿';
+  font-size: 0.75em;
+}
+html[data-tui-chat][data-tui='aurora'] #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper .avatar {
+  box-shadow: 0 0 14px #92c1ff40;
+}
+html[data-tui-chat][data-tui='porcelain'] #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper .avatar {
+  border-radius: 12px;
+}
+@media (max-width: 1000px) {
+  html[data-tui-chat][data-tui-simple]:not([data-tui-layout='focus']) body {
+    --topBarBlockSize: clamp(48px, 6.9dvh, 58px);
+  }
+  html[data-tui-chat][data-tui-simple] #top-settings-holder:has(#tui-head) {
+    align-items: center;
+  }
+  html[data-tui-chat][data-tui-simple]
+    #top-settings-holder:has(#tui-head):not([data-tui-menu]):not(
+      :has(> .drawer > .drawer-toggle > .openIcon, > .drawer > .openDrawer)
+    ) {
+    & > .drawer > .drawer-toggle {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    & #tui-head {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 10px;
+      background-color: var(--tui-surface);
+      border-bottom: none;
+      color: var(--tui-ink);
+      box-shadow: none;
+    }
+  }
+  html[data-tui-chat][data-tui-simple][data-tui-art] #top-settings-holder:has(#tui-head) #tui-head {
+    background:
+      linear-gradient(100deg, var(--tui-surface) 0%, var(--tui-surface) 22%, transparent 68%),
+      var(--tui-art) right 41%/81% auto no-repeat,
+      var(--tui-surface);
+  }
+  #tui-head button,
+  #tui-manage {
+    font: 550 14px system-ui;
+    min-height: 42px;
+    border-radius: 14px;
+    color: var(--tui-ink);
+    background: color-mix(in srgb, var(--tui-surface) 91%, transparent);
+    border: var(--tui-hair);
+    padding: 0 11px;
+    cursor: pointer;
+    box-shadow: var(--tui-shadow);
+  }
+  #tui-head button {
+    box-sizing: border-box;
+    width: 42px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+  #tui-head #tui-landscape {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+  }
+  #tui-head strong {
+    font: 650 19px/1.18 var(--tui-heading);
+    letter-spacing: 0.16em;
+  }
+  #tui-head span {
+    font: 600 9px/1.25 system-ui;
+    letter-spacing: 0.24em;
+    color: var(--tui-muted);
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) {
+    & #tui-manage {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--tui-accent);
+      margin-inline-start: auto;
+    }
+    & #tui-manage:before {
+      content: '•••';
+      font-weight: 650;
+      letter-spacing: 1px;
+    }
+    & > div:has(> #WI_panel_pin_div) {
+      padding: 6px 9px;
+      border-radius: var(--tui-round);
+      margin-bottom: 10px;
+    }
+    & h3 {
+      font-size: 1.24em;
+      letter-spacing: 0.06em;
+    }
+    & .world_entry .world_entry_form {
+      padding: 7px;
+    }
+    & .world_entry .inline-drawer-header .inline-drawer-icon {
+      font-size: 19px;
+    }
+    & .world_entry textarea[name='comment'] {
+      font-weight: 550;
+      font-size: 1.04em;
+    }
+  }
+  html[data-tui-pages~='world'][data-tui-art] #WorldInfo:has(#tui-manage) > div:has(> #WI_panel_pin_div) {
+    background:
+      linear-gradient(90deg, var(--tui-surface) 34%, transparent 65%),
+      var(--tui-art) right 42%/84% auto no-repeat;
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage[aria-expanded='false']) {
+    & #wiTopBlock,
+    & #world_popup > hr,
+    & #world_popup > div:has(> #world_editor_select) > :is(.menu_button, small),
+    & #world_popup > div:has(> #world_popup_new) > .menu_button:not(#world_popup_new) {
+      display: none;
+    }
+    & #world_popup > div:has(> #world_editor_select) > .select2,
+    &
+      #world_popup
+      > div:has(> #world_editor_select)
+      > #world_editor_select:not(.select2-hidden-accessible) {
+      grid-column: 1/-1;
+    }
+    & #world_popup > div:has(> #world_popup_new) {
+      grid-template-columns: minmax(0, 1fr) minmax(82px, 28%) 44px;
+      gap: 7px;
+    }
+    & #world_popup #world_info_search,
+    & #world_popup #world_info_sort_order {
+      grid-row: 1;
+      grid-column: auto;
+      min-height: 42px;
+      min-width: 0;
+      border-color: var(--tui-linecolor);
+      padding-inline: 9px;
+    }
+    & #world_popup #world_popup_new {
+      grid-column: 3;
+      grid-row: 1;
+      min-height: 42px;
+      background: var(--tui-accent);
+      color: var(--tui-bg);
+      border-radius: var(--tui-round);
+    }
+    & #world_popup #world_editor_select + .select2 .select2-selection {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      background: var(--tui-material);
+      border-color: var(--tui-linecolor);
+      font-weight: 600;
+      padding: 0 10px;
+    }
+    & .select2-selection__rendered {
+      background: none;
+      padding-left: 2px;
+    }
+    & #world_info_pagination {
+      padding-block: 3px;
+    }
+  }
+}
+
+html[data-tui-chat] #chat > .mes:not(.smallSysMes) .mes_buttons:has(.extraMesButtons.visible) {
+  background: var(--tui-surface);
+  padding: 2px 5px;
+  border-radius: var(--tui-round);
+  justify-content: flex-start;
+  gap: 2px;
+}
+html[data-tui-chat] #chat > .mes:not(.smallSysMes) .mes_buttons > .extraMesButtons.visible {
+  display: contents !important;
+}
+html[data-tui-chat] #chat > .mes:not(.smallSysMes) .mes_buttons > .extraMesButtons.visible > div {
+  min-width: 40px;
+  min-height: 40px;
+  line-height: 40px;
+  text-align: center;
+}
+html[data-tui-chat] #chat > .mes:not(.smallSysMes) .mes_buttons:has(.extraMesButtons.visible) > .mes_edit {
+  order: -1;
+  color: var(--tui-accent);
+}
+@media (max-width: 1000px) {
+  html[data-tui-chat][data-tui-simple]:not([data-tui-layout='focus']) body #top-bar {
+    height: var(--topBarBlockSize);
+  }
+  html[data-tui-chat][data-tui-simple] #top-settings-holder:has(#tui-head) > .drawer > .drawer-toggle {
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+  }
+  html[data-tui-chat][data-tui-simple]
+    #top-settings-holder:has(#tui-head)
+    > .drawer
+    > .drawer-toggle
+    > .drawer-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    font-size: min(4.8vw, 19px);
+  }
+  html[data-tui-chat][data-tui-simple]
+    #top-settings-holder:has(#tui-head)
+    > .drawer
+    > .drawer-toggle
+    > .drawer-icon[data-tui-label]::after {
+    content: attr(data-tui-label);
+    display: block;
+    position: static;
+    font: 500 10px/1.2 system-ui;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    background: none;
+    border: none;
+    transform: none;
+  }
+  html[data-tui-pages~='world'] #WorldInfo .world_entry textarea[name='comment']:not(:focus) {
+    resize: none;
+  }
+  html[data-tui-pages~='world']
+    #WorldInfo
+    #world_popup
+    .world_entry_form
+    > .inline-drawer
+    > .inline-drawer-header
+    .killSwitch {
+    font-size: 17px;
+    min-width: 34px;
+  }
+}
+
+html[data-tui-chat] #chat .mes_block > .ch_name .name_text {
+  font-style: normal;
+}
+html[data-tui-chat][data-tui-simple]
+  #top-settings-holder:has(#tui-head)
+  > .drawer
+  > .drawer-toggle
+  > .drawer-icon {
+  min-height: 44px;
+}
+html[data-tui-chat][data-tui-art] #chat > .mes > .mes_block > .mes_text > details:not([class]) {
+  background: var(--tui-material);
+}
+
+/* Keep the native stop button, script controls and attachment actions available.
+   This switch is deliberately scoped to the composer, not a body-wide :has(). */
+html[data-tui-read] :is(#top-settings-holder, #top-bar) {
+  visibility: hidden;
+  pointer-events: none;
+}
+html[data-tui-read] #sheld {
+  top: 0;
+  height: var(--doc-height);
+  max-height: var(--doc-height);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+html[data-tui-read] #chat,
+html[data-tui-layout='focus'] #chat {
+  max-height: none;
+  min-height: 0;
+}
+html[data-tui-read]
+  #chat
+  > .mes:not(.smallSysMes)
+  .ch_name
+  > .mes_buttons:not(:has(.extraMesButtons.visible)) {
+  visibility: hidden;
+  pointer-events: none;
+  display: none;
+}
+html[data-tui-read]
+  body:not([data-generating='true'])
+  #form_sheld:not(.isExecutingCommandsFromChatInput)
+  #send_form:not(:focus-within):not(
+    :has(
+      #mes_stop[style*='display: flex'],
+      #mes_stop[style*='display: block'],
+      #file_form:not(.displayNone)
+    )
+  ) {
+  display: none;
+}
+#tui-return {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: var(--tui-hair);
+  background: var(--tui-surface);
+  color: var(--tui-muted);
+  font: 500 12px var(--tui-ui);
+  letter-spacing: 0.26em;
+}
+#tui-return button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 92px;
+  gap: 5px;
+  background: none;
+  border: 0;
+  color: var(--tui-accent);
+  font: 550 14px var(--tui-ui);
+  cursor: pointer;
+}
+#tui-return svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 599px), (max-height: 499px) {
+  html[data-tui-pages~='parallel']
+    #pt-launcher:not([data-pt-dragged], [data-side]):has(+ #pt-panel[hidden]) {
+    translate: 0 calc(-1 * min(40dvh, var(--tui-composer, 64px)));
+  }
+}
+#tui-section {
+  display: none;
+}
+/* Large native targets in place of the nine-icon ribbon. Never reparent drawers. */
+@media (max-width: 1000px) {
+  html[data-tui-simple][data-tui-chat]
+    #top-settings-holder:has(> #tui-section):not([data-tui-menu]):has(
+      > .drawer > .drawer-toggle > .openIcon
+    ):not(:has(> .drawer > .openDrawer.pinnedOpen)) {
+    & > .drawer > .drawer-toggle {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    & #tui-section {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 10px;
+      background: var(--tui-surface);
+      color: var(--tui-ink);
+      border-bottom: var(--tui-hair);
+    }
+    & #tui-section button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      font: 550 14px var(--tui-ui);
+      color: var(--tui-ink);
+      background: none;
+      border: 0;
+      padding: 0 6px;
+      cursor: pointer;
+    }
+    & #tui-section svg {
+      width: 19px;
+      height: 19px;
+      color: var(--tui-accent);
+    }
+  }
+}

@@ -1,0 +1,648 @@
+/* Last layer: every host override is reversible by removing the style link. */
+html[data-tui='plain'] {
+  --tui-art: none;
+}
+html[data-tui='neon'] {
+  --tui-art: url(art/aurora.svg);
+}
+#tui-linked,
+#tui-rail {
+  display: none;
+}
+html[data-tui-edition]:is(
+    [data-tui-edition='paper'],
+    [data-tui-edition='clear'],
+    [data-tui-edition='notes']
+  ):not([data-tui-image])
+  #chat {
+  background: var(--tui-paper);
+}
+html[data-tui-format='novel'] #chat > .mes:not(.smallSysMes) > .mes_block > .mes_text {
+  box-shadow: none;
+}
+html[data-tui-format='novel'] #chat > .mes:not(.smallSysMes) {
+  border: none;
+  background-image: none;
+}
+html[data-tui-format='novel']
+  #chat
+  > .mes[is_user='true']:not(.smallSysMes)
+  > .mes_block
+  > .mes_text
+  > p:only-child:not([class]) {
+  color: var(--tui-speech);
+  text-align: end;
+  text-wrap: pretty;
+}
+html[data-tui-format='bubble'] #chat > .mes[is_user='true']:not(.smallSysMes) > .mes_block > .mes_text {
+  width: fit-content;
+  margin-inline-start: auto;
+  background: var(--tui-wash);
+}
+html[data-tui-format='bubble']
+  #chat
+  > .mes:not(.smallSysMes)
+  > .mes_block
+  > .mes_text:has(iframe, table, pre, .feat-grid, .oracle-panel) {
+  padding-inline: 2px;
+  width: 100%;
+  background: none;
+  box-shadow: none;
+}
+html[data-tui-format='compact'] #chat > .mes:not(.smallSysMes) {
+  --tui-gap: 5px;
+  --tui-para: 4px;
+  --tui-av: min(30px, var(--tui-compact-avatar, 30px));
+  --tui-line: min(var(--tui-compact-line, 1.52), 1.52);
+}
+html[data-tui-format='compact'] #chat > .mes:not(.smallSysMes) > .mes_block > .ch_name {
+  margin: 0;
+  min-height: 30px;
+}
+html[data-tui-format='compact'] #chat > .mes:not(.smallSysMes) > .mes_block > .mes_text > p {
+  margin-block: 3px;
+}
+html[data-tui-read] #tui-return > span {
+  display: flex;
+  gap: 0;
+  align-items: center;
+}
+html[data-tui-read] #tui-return button {
+  min-width: 42px;
+  font-size: 14px;
+  padding: 0 7px;
+}
+html[data-tui-read] #tui-return > span button:not(:nth-child(2)) {
+  font-size: 20px;
+  color: var(--tui-muted);
+}
+html[data-tui-read] #tui-return > span button:nth-child(2),
+#tui-head #tui-aa {
+  font:
+    600 18px Georgia,
+    serif;
+}
+html[data-tui-read] #chat > .mes > .mes_block > .mes_text {
+  user-select: text;
+}
+html[data-tui-paging='horizontal'] #chat > .mes > .mes_block > .mes_text > p:not([class]) {
+  touch-action: pan-y pinch-zoom;
+}
+#tui-layer {
+  color-scheme: var(--tui-scheme);
+  position: fixed;
+  inset: 0;
+  max-width: 100%;
+  width: min(440px, 100vw);
+  padding: 0 16px calc(15px + env(safe-area-inset-bottom, 0px));
+  margin: auto auto 0;
+  background: var(--tui-bg);
+  color: var(--tui-ink);
+  font: 400 var(--tui-base) / 1.55 var(--tui-ui);
+  text-align: left;
+  text-shadow: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--tui-hair);
+  border-radius: 24px 24px 0 0;
+  max-height: min(92dvh, var(--tui-vh));
+  box-shadow: 0 12px 42px #0003;
+  &.tui-side {
+    margin: 0 0 0 auto;
+    height: var(--tui-vh);
+    max-height: 100%;
+    width: min(92vw, 388px);
+    border-radius: 20px 0 0 20px;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  &::backdrop {
+    background: #090f1b60;
+  }
+  & header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--tui-bg);
+    height: 58px;
+  }
+  & header strong {
+    font: 600 21px var(--tui-heading);
+    letter-spacing: 0.06em;
+  }
+  & button,
+  & input {
+    color: var(--tui-ink);
+    font: inherit;
+    margin: 0;
+    box-shadow: none;
+    text-shadow: none;
+    min-width: 0;
+    border: none;
+    background: none;
+    min-height: 44px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  & button[hidden],
+  & small[hidden] {
+    display: none;
+  }
+  & button:hover,
+  & button:focus-visible {
+    background: var(--tui-wash);
+  }
+  & header button {
+    font: 24px system-ui;
+    min-width: 44px;
+    margin-right: -10px;
+  }
+  & h4 {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--tui-muted);
+    margin: 8px 0;
+  }
+  & small {
+    display: block;
+    color: var(--tui-muted);
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  & input {
+    width: 100%;
+    background: var(--tui-surface);
+    border: var(--tui-hair);
+    height: 42px;
+    text-align: left;
+    padding: 0 12px;
+    margin: 16px 0 10px;
+  }
+  & input::placeholder {
+    color: var(--tui-muted);
+  }
+  & i.fa-solid {
+    font-size: 16px;
+    color: var(--tui-accent);
+    width: 19px;
+    text-align: center;
+  }
+  & .tui-source {
+    border-bottom: var(--tui-hair);
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    padding: 16px 3px;
+  }
+  & .tui-source b {
+    flex: none;
+    font-weight: 550;
+  }
+  & .tui-source span {
+    text-align: right;
+    overflow-wrap: anywhere;
+    color: var(--tui-muted);
+  }
+  & :is(.tui-bottom, .tui-links, .tui-navs) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  & :is(.tui-links, .tui-navs) button {
+    flex: 1;
+    font-size: 14px;
+  }
+  & .tui-links {
+    padding-top: 7px;
+  }
+  & .tui-navs {
+    border-radius: 14px;
+    background: var(--tui-surface);
+    padding: 3px;
+  }
+  & .tui-navs button[aria-pressed='true'] {
+    background: var(--tui-wash);
+    color: var(--tui-accent);
+    font-weight: 600;
+  }
+  & .tui-directory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  & .tui-directory button {
+    background: var(--tui-surface);
+    justify-content: flex-start;
+    font-size: 14px;
+    text-align: left;
+    min-height: 52px;
+    padding: 9px;
+  }
+  & .tui-bottom {
+    position: sticky;
+    bottom: calc(-15px - env(safe-area-inset-bottom, 0px));
+    background: var(--tui-bg);
+    border-top: var(--tui-hair);
+    margin-top: 14px;
+    padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  & .tui-bottom button {
+    color: var(--tui-accent);
+    font-size: 14px;
+  }
+}
+html[data-tui-edition='paper'] #tui-layer .tui-directory {
+  display: block;
+}
+html[data-tui-edition='paper'] #tui-layer .tui-directory button {
+  width: 100%;
+  border-radius: 0;
+  background: none;
+  border-bottom: var(--tui-hair);
+  gap: 16px;
+  font-size: 15px;
+}
+html[data-tui-edition='paper'] #tui-layer .tui-directory button:after {
+  content: '›';
+  margin-left: auto;
+  color: var(--tui-muted);
+}
+:is(#tui-layer, #tui-studio) .tui-picks {
+  display: flex;
+  gap: 6px;
+  & button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 81px;
+    padding: 8px 2px;
+    min-width: 0;
+    background: var(--tui-surface);
+    border: 1px solid var(--line, var(--tui-linecolor));
+    color: var(--tui-muted);
+    font-size: 13px;
+    border-radius: 14px;
+  }
+  & button[aria-pressed='true'] {
+    background: var(--wash, var(--tui-wash));
+    color: var(--tui-accent);
+    border-color: var(--tui-accent);
+    box-shadow: inset 0 0 0 0.5px var(--tui-accent);
+    font-weight: 600;
+  }
+  & i {
+    display: flex;
+    width: 32px;
+    gap: 5px;
+    height: 26px;
+    flex-direction: column;
+    justify-content: center;
+    color: inherit;
+  }
+  & u {
+    height: 3px;
+    border-radius: 4px;
+    background: currentColor;
+  }
+  & u:last-child {
+    width: 65%;
+  }
+  & [data-format='bubble'] i {
+    gap: 3px;
+  }
+  & [data-format='bubble'] u {
+    width: 70%;
+    height: 7px;
+  }
+  & [data-format='bubble'] u:nth-child(2) {
+    align-self: end;
+    opacity: 0.6;
+  }
+  & [data-format='compact'] i {
+    gap: 3px;
+  }
+  & [data-format='compact'] u {
+    height: 2px;
+  }
+  & [data-format='auto'] i {
+    gap: 3px;
+  }
+  & [data-format='auto'] u:first-child {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  & [data-turn] i {
+    height: 26px;
+    font: normal 22px Georgia;
+  }
+  & [data-turn] u {
+    display: none;
+  }
+  & [data-turn='scroll'] i:after {
+    content: '☷';
+  }
+  & [data-turn='horizontal'] i:after {
+    content: '↔';
+  }
+  & [data-turn='vertical'] i:after {
+    content: '↕';
+  }
+}
+@media (max-width: 1000px) {
+  html[data-tui-chat][data-tui-simple] #top-settings-holder:has(#tui-head) #tui-head {
+    padding-inline: 6px;
+    gap: 1px;
+    background: var(--tui-bg);
+    color: var(--tui-ink);
+    box-shadow: none;
+    border: none;
+    & button {
+      min-width: 40px;
+      flex: none;
+    }
+    & button:last-child {
+      background: none;
+      scale: 1;
+    }
+    & #tui-landscape {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      align-items: flex-start;
+      gap: 1px;
+    }
+    & #tui-landscape strong {
+      font: 600 17px var(--tui-heading);
+      max-width: 100%;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & #tui-landscape span {
+      font: 500 11px var(--tui-ui);
+      letter-spacing: 0.12em;
+    }
+  }
+  html[data-tui-chat][data-tui-simple][data-tui-art]:is(
+      [data-tui-edition='paper'],
+      [data-tui-edition='clear'],
+      [data-tui-edition='notes']
+    )
+    #top-settings-holder:has(#tui-head)
+    #tui-head {
+    background: var(--tui-bg);
+  }
+  html[data-tui-navigation='side'] #tui-head button:first-child {
+    display: none;
+  }
+  html[data-tui-edition='paper'] #tui-head :is(#tui-world, #tui-paint) {
+    display: none;
+  }
+  html[data-tui-edition='paper'] #top-settings-holder:has(#tui-head) #tui-head #tui-landscape {
+    align-items: center;
+  }
+  html[data-tui-edition='clear'] #tui-head #tui-world {
+    display: none;
+  }
+  html[data-tui-art][data-tui-edition]:is(
+      [data-tui-edition='story'],
+      [data-tui-edition='lanes'],
+      [data-tui-edition='scene']
+    )
+    #top-settings-holder:has(#tui-head)
+    #tui-head {
+    background:
+      linear-gradient(
+        90deg,
+        var(--tui-bg) 10%,
+        color-mix(in srgb, var(--tui-bg) 82%, transparent) 27%,
+        transparent 57%,
+        var(--tui-bg) 86%
+      ),
+      var(--tui-art) center 46%/100% auto no-repeat,
+      var(--tui-bg);
+    & button:not(#tui-landscape) {
+      background: color-mix(in srgb, var(--tui-bg) 86%, transparent);
+      border-radius: 50%;
+      scale: 0.93;
+    }
+  }
+  html[data-tui-edition]:is(
+      [data-tui-edition='scene'],
+      [data-tui-edition='story'],
+      [data-tui-edition='lanes']
+    )[data-tui-art]:not([data-tui-image]):not([data-tui-read])
+    #chat {
+    background:
+      linear-gradient(
+          var(--tui-bg),
+          color-mix(in srgb, var(--tui-bg) 92%, transparent) 65%,
+          color-mix(in srgb, var(--tui-bg) 77%, transparent)
+        )
+        bottom center/100% 40dvh no-repeat,
+      var(--tui-art) 70% bottom/auto 35dvh no-repeat,
+      var(--tui-paper);
+  }
+  html[data-tui-read]:not([data-tui-image]) #chat {
+    background: var(--tui-bg);
+  }
+  html[data-tui-edition]:not([data-tui-read]) #tui-rail {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    padding: 4px;
+    background: var(--tui-bg);
+    border-top: var(--tui-hair);
+  }
+  #tui-rail button {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    font: 550 14px var(--tui-ui);
+    border-radius: var(--tui-round);
+    background: var(--tui-material);
+    color: var(--tui-accent);
+    border: 0;
+  }
+  html[data-tui-edition='clear'] #tui-rail button {
+    background: none;
+  }
+  html[data-tui-edition='lanes'] #tui-rail button.tui-parallel {
+    background: var(--tui-accent);
+    color: var(--tui-bg);
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) #tui-linked {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 38px;
+    cursor: pointer;
+    font: 550 13px var(--tui-ui);
+    padding: 0 10px;
+    border-radius: 20px;
+    border: none;
+    background: var(--tui-surface);
+    color: var(--tui-accent);
+    margin-left: auto;
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) #tui-manage {
+    margin-left: 0;
+  }
+  html[data-tui-pages~='world'] #WorldInfo #world_popup_entries_list [data-tui-index] {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+  html[data-tui-pages~='world']
+    #WorldInfo
+    #world_popup_entries_list
+    .world_entry_thin_controls:has(.inline-drawer-icon.down)
+    [data-tui-index]:not(:focus-within)::after {
+    content: attr(data-tui-index);
+    display: block;
+    font: 400 12px/1.5 var(--tui-ui);
+    color: var(--tui-muted);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 0 0 4px 8px;
+    pointer-events: none;
+  }
+  html[data-tui-edition]:is([data-tui-edition='paper'], [data-tui-edition='clear'])
+    #WorldInfo:has(#tui-manage)
+    > div:has(> #WI_panel_pin_div) {
+    background: none;
+    min-height: 54px;
+    padding: 4px;
+  }
+}
+@media (max-width: 360px) {
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) h3 {
+    font-size: 18px;
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) > div:has(> #WI_panel_pin_div) {
+    padding-inline: 3px;
+    gap: 3px;
+  }
+  #tui-layer .tui-navs button,
+  #tui-layer .tui-directory button {
+    font-size: 13px;
+  }
+}
+
+/* Keep full-width text while aligning the speaker and their own bubble. */
+html[data-tui-format='bubble'][data-tui-avatar='top']
+  body.no-timer.no-mesIDDisplay.no-tokenCount
+  #chat
+  > .mes[is_user='true']:not(.smallSysMes) {
+  & > .mesAvatarWrapper {
+    inset-inline-start: auto;
+    inset-inline-end: var(--tui-pad);
+  }
+  & > .mes_block > .ch_name {
+    padding-inline: 2px calc(var(--tui-av) + 10px);
+    flex-direction: row-reverse;
+  }
+  & > .mes_block > .ch_name > div:first-child {
+    justify-content: flex-end;
+    text-align: right;
+    min-width: 0;
+  }
+  & > .mes_block > .ch_name > .mes_buttons {
+    margin-inline: auto 0;
+  }
+  & > .mes_block > .mes_text {
+    border-start-end-radius: 4px;
+  }
+}
+html[data-tui-format='bubble'] #chat > .mes[is_user='false']:not(.smallSysMes) > .mes_block > .mes_text {
+  border-start-start-radius: 4px;
+}
+html[data-tui-edition='story'][data-tui-format='novel']
+  #chat
+  > .mes:not(.smallSysMes)
+  > .mes_block
+  > .mes_text
+  > :is(h2, h3):not([class]):first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--tui-accent);
+  letter-spacing: 0.08em;
+  padding-block: 4px;
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--tui-accent));
+    opacity: 0.55;
+  }
+  &::after {
+    transform: rotate(180deg);
+  }
+}
+@media (max-width: 1000px) {
+  html[data-tui-chat] #tui-head #tui-paint {
+    display: none;
+  }
+  html[data-tui-chat][data-tui-simple][data-tui-art]:is(
+      [data-tui-edition='story'],
+      [data-tui-edition='scene'],
+      [data-tui-edition='lanes']
+    )
+    #top-settings-holder:has(#tui-head)
+    #tui-head {
+    background:
+      linear-gradient(
+        90deg,
+        var(--tui-bg) 6%,
+        color-mix(in srgb, var(--tui-bg) 85%, transparent) 29%,
+        transparent 57%,
+        var(--tui-bg) 97%
+      ),
+      url(art/harbor.png) 1% var(--illustration-y, 16%) / 203% max(332%, 90vw) no-repeat,
+      var(--tui-bg);
+    & #tui-landscape strong {
+      max-width: min(36vw, 100%);
+      text-shadow: 0 0 4px var(--tui-bg);
+    }
+  }
+  html[data-tui-edition='story'] #tui-head {
+    --illustration-y: 87%;
+  }
+  html[data-tui-edition='scene'] #tui-head {
+    --illustration-y: 50%;
+  }
+  html[data-tui-edition='paper'] :is(#top-bar, #form_sheld) {
+    box-shadow: none;
+    border-block: var(--tui-hair);
+  }
+  html[data-tui-edition='paper'] #tui-layer .tui-directory button {
+    min-height: 48px;
+  }
+  html[data-tui-edition] #tui-layer .tui-directory button {
+    scroll-margin-block: 64px;
+  }
+  html[data-tui-edition] #tui-layer {
+    scroll-padding-block: 60px;
+  }
+}

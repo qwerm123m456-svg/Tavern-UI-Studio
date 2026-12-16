@@ -1,0 +1,582 @@
+#tui-studio {
+  --line: color-mix(in srgb, var(--tui-edge) 40%, var(--tui-surface));
+  --wash: color-mix(in srgb, var(--tui-accent) 11%, var(--tui-surface));
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(540px, calc(100vw - 16px));
+  height: min(810px, calc(100vh - 24px));
+  height: min(
+    810px,
+    calc(var(--tui-vh, 100dvh) - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))
+  );
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--tui-bg);
+  color: var(--tui-ink);
+  font:
+    400 15px/1.5 system-ui,
+    sans-serif;
+  box-shadow: 0 20px 54px #0004;
+  text-align: left;
+  text-shadow: none;
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: #060d1aa8;
+    backdrop-filter: none;
+  }
+  & :is(button, select, input, textarea) {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    background: var(--tui-surface);
+    color: var(--tui-ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 8px;
+    font: inherit;
+    line-height: 1.3;
+    cursor: pointer;
+    accent-color: var(--tui-accent);
+    text-shadow: none;
+  }
+  & :is(input, textarea)::placeholder {
+    color: var(--tui-muted);
+  }
+  & :is(button, select, input, summary):focus-visible {
+    outline: 2px solid var(--tui-accent);
+    outline-offset: -2px;
+  }
+  & button:hover {
+    background: var(--wash);
+  }
+  & button:active {
+    transform: translateY(1px);
+  }
+  & header,
+  & footer,
+  & nav,
+  & .row,
+  & .range,
+  & .actions,
+  & .saved {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & header {
+    padding: 13px 14px 9px;
+    flex: none;
+  }
+  & header strong {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+  }
+  & .brand {
+    display: grid;
+    place-items: center;
+    background: var(--wash);
+    color: var(--tui-accent);
+    border-radius: 14px;
+    height: 44px;
+    width: 44px;
+    font-size: 28px;
+  }
+  & header .row {
+    margin-left: auto;
+    border: 0;
+    font-size: 13px;
+    gap: 5px;
+  }
+  & small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--tui-muted);
+  }
+  & button:is([data-act='close'], [data-act='scan'], [data-act='save'], [data-act='import']) {
+    background: var(--tui-accent);
+    color: var(--tui-bg);
+    font-weight: 650;
+    padding-inline: 13px;
+  }
+  & nav {
+    overflow: auto;
+    flex: none;
+    scrollbar-width: none;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    padding-inline: 6px;
+  }
+  & nav button {
+    position: relative;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 0;
+    min-width: 44px;
+    flex: 1;
+    color: var(--tui-muted);
+    border: 0;
+    background: none;
+    border-radius: 0;
+  }
+  & nav button[aria-pressed='true'] {
+    color: var(--tui-accent);
+    font-weight: 700;
+    box-shadow: inset 0 -3px var(--tui-accent);
+  }
+  & main {
+    flex: 1;
+    padding: 16px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    touch-action: pan-y;
+  }
+  & footer {
+    border-top: 1px solid var(--line);
+    padding: 6px 14px;
+    justify-content: space-between;
+    flex: none;
+    color: var(--tui-muted);
+    font-size: 13px;
+  }
+  & footer button {
+    white-space: nowrap;
+    background: none;
+    color: var(--tui-accent);
+    border: 0;
+  }
+  & .swatches,
+  & .layouts,
+  & .colors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  & .swatches > div {
+    position: relative;
+  }
+  & button[data-theme] {
+    display: flex;
+    width: 100%;
+    height: 82px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--text);
+    background:
+      radial-gradient(
+        ellipse at 98% 120%,
+        color-mix(in srgb, var(--paint) 30%, var(--tone)),
+        transparent 70%
+      ),
+      var(--paper);
+    padding: 14px;
+  }
+  & button[data-theme]::after,
+  & button[data-theme]::before {
+    position: absolute;
+    content: '';
+    border: 1px solid var(--paint);
+    opacity: 0.32;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    right: -25px;
+    bottom: -45px;
+    z-index: -1;
+  }
+  & button[data-theme]::after {
+    right: -8px;
+    bottom: -56px;
+  }
+  & button[data-theme] i {
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+    color: var(--paint);
+    font-style: normal;
+    font-size: 26px;
+  }
+  & button[data-theme] b {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+  }
+  & button[data-theme] small {
+    color: inherit;
+    opacity: 0.86;
+    margin-top: 4px;
+  }
+  & button[data-star] {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 42px;
+    height: 42px;
+    background: none;
+    border: 0;
+    font-size: 19px;
+    padding: 0 0 7px 5px;
+  }
+  & button:is([data-theme], [data-layout])[aria-pressed='true'] {
+    outline: 2px solid var(--tui-accent);
+    outline-offset: 2px;
+  }
+  & .sample,
+  & .page-sample,
+  & section,
+  & details {
+    padding: 12px;
+    background: var(--tui-material, var(--tui-surface));
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    margin-block: 12px;
+  }
+  & .sample {
+    margin-top: 16px;
+    color: var(--tui-ink);
+  }
+  & .sample > div {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    color: var(--tui-accent);
+  }
+  & .sample p {
+    font: var(--tui-weight) var(--tui-size) / var(--tui-line) var(--tui-body);
+    margin: 5px 0 0;
+    letter-spacing: var(--tui-track);
+    overflow-wrap: anywhere;
+  }
+  & .sample q {
+    quotes: none;
+    color: var(--tui-speech);
+    font-family: var(--tui-dialogue);
+  }
+  & .page-sample span {
+    display: block;
+    margin-block: 9px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--tui-bg);
+    color: var(--tui-muted);
+  }
+  & h4 {
+    color: var(--tui-accent);
+    margin: 17px 0 5px;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+  & details {
+    padding: 0 12px;
+  }
+  & details[open] {
+    padding-bottom: 12px;
+  }
+  & summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-weight: 600;
+  }
+  & .row,
+  & .range {
+    justify-content: space-between;
+    min-height: 48px;
+    margin: 0;
+    cursor: pointer;
+  }
+  & .row + .row,
+  & .range + .range {
+    border-top: 1px solid var(--line);
+  }
+  & .row select {
+    max-width: 63%;
+  }
+  & input[role='switch'] {
+    appearance: none;
+    position: relative;
+    border: 1px solid var(--tui-edge);
+    width: 41px;
+    height: 24px;
+    min-height: 24px;
+    min-width: 41px;
+    border-radius: 16px;
+    padding: 0;
+    background: var(--tui-bg);
+    filter: none;
+    opacity: 1;
+  }
+  & input[role='switch']::before {
+    display: none;
+  }
+  & input[role='switch']::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    inset: 3px auto auto 3px;
+    border-radius: 50%;
+    background: var(--tui-muted);
+  }
+  & input[role='switch']:checked {
+    background: var(--tui-accent);
+    border-color: transparent;
+  }
+  & input[role='switch']:checked::after {
+    left: 20px;
+    background: var(--tui-bg);
+  }
+  & .range span {
+    width: 76px;
+    font-size: 14px;
+  }
+  & input[type='range'] {
+    flex: 1;
+    appearance: auto;
+    background: none;
+    padding: 0;
+    border: none;
+  }
+  & output {
+    min-width: 36px;
+    text-align: right;
+    color: var(--tui-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  & .colors label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  & input[type='color'] {
+    width: 52px;
+    padding: 3px;
+  }
+  & :is(#tui-name, #tui-family, textarea, input[type='file']) {
+    width: 100%;
+    margin-block: 8px;
+    font-size: 16px;
+    cursor: text;
+  }
+  & .saved {
+    gap: 4px;
+    margin-top: 8px;
+  }
+  & .saved button {
+    font-size: 13px;
+    padding-inline: 5px;
+    white-space: nowrap;
+  }
+  & .saved button:first-child {
+    flex: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & .note,
+  & #tui-ratio {
+    color: var(--tui-muted);
+    font-size: 13px;
+    line-height: 1.65;
+    margin-block: 9px;
+  }
+  & .layouts button {
+    text-align: left;
+    padding: 12px;
+    border-radius: 13px;
+  }
+  & .layouts small {
+    letter-spacing: 0;
+    margin-top: 5px;
+  }
+  & .mock {
+    display: block;
+    position: relative;
+    margin-bottom: 11px;
+    padding: 5px 0;
+  }
+  & .mock i {
+    display: block;
+    width: 13px;
+    height: 13px;
+    background: var(--tui-accent);
+    border-radius: 50%;
+  }
+  & .mock b {
+    display: block;
+    width: 100%;
+    height: 4px;
+    margin-top: 5px;
+    background: var(--tui-muted);
+    border-radius: 3px;
+  }
+  & .mock b:last-child {
+    width: 75%;
+  }
+  & [data-layout='compact'] .mock b {
+    margin-left: 20px;
+    width: 70%;
+  }
+  & [data-layout='focus'] .mock b {
+    height: 2px;
+  }
+  & [data-layout='bubble'] .mock b {
+    background: var(--tui-accent);
+    margin-left: auto;
+  }
+  & .actions {
+    flex-wrap: wrap;
+  }
+  & #tui-result {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--tui-ink);
+    font: 14px/1.65 var(--tui-code);
+    background: var(--tui-surface);
+    max-height: none;
+    padding: 10px;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tui-studio[data-speed='fine'] button {
+    transition:
+      background-color 0.16s,
+      transform 0.16s;
+  }
+}
+@media (max-height: 500px) {
+  #tui-studio header {
+    padding-block: 2px;
+  }
+  #tui-studio footer {
+    padding-block: 0;
+  }
+}
+#tui-studio .swatches > div > button[data-theme] {
+  height: 93px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--paper),
+      color-mix(in srgb, var(--paper) 77%, transparent) 32%,
+      transparent 72%
+    ),
+    var(--art) 70% center/cover;
+}
+#tui-studio button[data-theme]::after,
+#tui-studio button[data-theme]::before {
+  display: none;
+}
+#tui-studio button[data-star] {
+  background: #12233570;
+  color: white !important;
+  border-radius: 0 12px 0 14px;
+  min-height: 33px;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  box-shadow: none;
+}
+#tui-studio button[data-star][aria-pressed='true'] {
+  color: #ffe5a7 !important;
+}
+#tui-studio .sample {
+  background: var(--tui-surface);
+}
+
+#tui-studio .tui-editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#tui-studio .tui-editions button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 85px;
+  gap: 4px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(30deg, #0b1429e8, transparent 115%),
+    url(art/harbor.png) var(--x, 0%) var(--y, 0%) / 201% 304% no-repeat;
+  & b {
+    font-size: 17px;
+    letter-spacing: 0.08em;
+  }
+  & small {
+    font-size: 12px;
+    letter-spacing: 0.025em;
+    color: inherit;
+    text-align: left;
+  }
+  &[aria-pressed='true'] {
+    outline: 2px solid var(--tui-accent);
+    outline-offset: 2px;
+  }
+  &[data-edition='paper'] {
+    background: #faf9f6;
+    color: #35433f;
+  }
+  &[data-edition='clear'] {
+    background: #edf6fd;
+    color: #26557e;
+  }
+  &[data-edition='paper']:before {
+    content: '文';
+    font:
+      500 19px 'TUI WenKai',
+      serif;
+  }
+  &[data-edition='clear']:before {
+    content: '';
+    width: 22px;
+    height: 14px;
+    border-radius: 7px 7px 7px 1px;
+    border: 1px solid currentColor;
+    margin-bottom: 4px;
+  }
+  &[data-edition='story'] {
+    --y: 100%;
+  }
+  &[data-edition='notes'] {
+    --x: 100%;
+  }
+  &[data-edition='scene'] {
+    --y: 50%;
+  }
+}
+#tui-studio .swatches > div > button[data-theme='plain'] {
+  background: var(--paper);
+}
+#tui-studio .swatches > div > button[data-theme='neon'] {
+  background:
+    linear-gradient(90deg, var(--paper), transparent),
+    url(art/harbor.png) 100% 50%/201% 304%;
+}

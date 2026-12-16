@@ -1,0 +1,423 @@
+/* Mobile atelier: natural paper edges, spacious controls, illustrated navigation. */
+#tui-atlas {
+  display: none;
+}
+@media (max-width: 1000px) {
+  html[data-tui-chat][data-tui-simple] #top-settings-holder:has(#tui-head) {
+    & #tui-head {
+      padding: 0 9px;
+      gap: 4px;
+      box-shadow: none;
+      border: none;
+      background-color: var(--tui-bg);
+    }
+    & #tui-head button {
+      border: 0;
+      background: none;
+      box-shadow: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      color: var(--tui-ink);
+    }
+    & #tui-head #tui-landscape {
+      border-radius: 0;
+      padding-left: 4px;
+    }
+    & #tui-head strong {
+      font: 600 21px/1.16 var(--tui-heading);
+      letter-spacing: 0.14em;
+    }
+    & #tui-head span {
+      font: 500 10px/1.2 var(--tui-ui);
+      letter-spacing: 0.18em;
+    }
+    & #tui-head button:last-child {
+      background: color-mix(in srgb, var(--tui-bg) 88%, transparent);
+      scale: 0.9;
+    }
+    & #tui-section {
+      background: var(--tui-bg);
+      border: 0;
+    }
+    & #tui-section button {
+      font-size: 14px;
+      color: var(--tui-muted);
+    }
+  }
+  html[data-tui-simple][data-tui-chat] #top-settings-holder[data-tui-menu]:has(> #tui-atlas) {
+    --cover: clamp(60px, 14dvh, 108px);
+    --row: clamp(51px, 10dvh, 84px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: var(--row);
+    align-content: start;
+    padding: var(--cover) 14px 0;
+    box-sizing: border-box;
+    & > #tui-veil {
+      position: fixed;
+      inset: 0;
+      display: block;
+      background: #0a152438;
+      z-index: 10000;
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(3 * var(--row) + var(--cover) + 16px);
+      background: var(--tui-surface);
+      border-radius: 0 0 30px 30px;
+      box-shadow: 0 18px 32px #09132133;
+      z-index: 10001;
+      pointer-events: none;
+    }
+    & > #tui-atlas {
+      display: flex;
+      position: absolute;
+      inset: 0 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--cover);
+      padding: 0 20px 0 30px;
+      z-index: 10002;
+      color: var(--tui-ink);
+      background:
+        linear-gradient(0deg, var(--tui-surface), transparent 31%),
+        linear-gradient(100deg, var(--tui-surface) 14%, transparent 78%),
+        var(--tui-scenery, none) center 45% / cover;
+    }
+    & #tui-atlas small {
+      font: 600 10px/1.8 system-ui;
+      letter-spacing: 0.2em;
+      color: var(--tui-accent);
+    }
+    & #tui-atlas strong {
+      display: block;
+      font: 600 25px/1.25 var(--tui-heading);
+      letter-spacing: 0.13em;
+    }
+    & #tui-atlas button {
+      border: 0;
+      color: var(--tui-ink);
+      background: color-mix(in srgb, var(--tui-surface) 85%, transparent);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    & > .drawer {
+      height: 100%;
+      min-width: 0;
+    }
+    & > .drawer > .drawer-toggle {
+      position: relative;
+      z-index: 10002;
+      height: 100%;
+      cursor: pointer;
+    }
+    & > .drawer > .drawer-toggle > .drawer-icon[data-tui-label] {
+      color: var(--tui-accent);
+      font-size: 20px;
+      gap: 7px;
+      opacity: 1;
+      box-shadow: none;
+      border-radius: 20px;
+      transition: none;
+    }
+    & > .drawer > .drawer-toggle > .drawer-icon[data-tui-label]::before {
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+    }
+    & > .drawer > .drawer-toggle > .drawer-icon[data-tui-label]::after {
+      font: 500 14px/1.15 var(--tui-ui);
+      letter-spacing: 0.09em;
+      color: var(--tui-ink);
+    }
+    & > .drawer > .drawer-toggle > .drawer-icon:is(.openIcon, :hover, :focus-visible) {
+      background: var(--tui-wash);
+    }
+  }
+  html[data-tui-art] {
+    --tui-scenery: var(--tui-art);
+  }
+  html[data-tui-chat][data-tui-avatar='top'] #chat > .mes:not(.smallSysMes) {
+    & > .mesAvatarWrapper {
+      margin-inline-start: 6px;
+    }
+    & > .mesAvatarWrapper .avatar {
+      outline: 1px solid color-mix(in srgb, var(--tui-accent) 33%, transparent);
+      outline-offset: 2px;
+    }
+    & > .mes_block > .ch_name {
+      padding-inline-start: calc(var(--tui-av) + 19px);
+      padding-inline-end: 5px;
+      min-height: var(--tui-av);
+      margin-bottom: 8px;
+    }
+    & .ch_name .name_text {
+      letter-spacing: 0.08em;
+      font: 600 1.05em var(--tui-heading);
+    }
+    & .ch_name .extraMesButtonsHint {
+      font-size: 14px;
+      line-height: 32px;
+      min-height: 32px;
+      height: 32px;
+    }
+  }
+  html[data-tui-typo][data-tui-chat] #chat > .mes > .mes_block > .mes_text {
+    & > :is(p, h1, h2, h3, details:not([class]), blockquote) {
+      margin-inline: 0;
+    }
+    & > :is(h1, h2, h3):not(:has(*)) {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    & > :is(h1, h2, h3):not(:has(*)):after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--tui-linecolor), transparent);
+    }
+    & > blockquote:has(> p:only-child) {
+      border: 0;
+      box-shadow: none;
+      padding: 4px 12px;
+      background: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9em;
+      color: var(--tui-muted);
+      flex-wrap: wrap;
+    }
+    & > blockquote:has(> p:only-child):before {
+      content: '✧';
+      font: 18px serif;
+      color: var(--tui-accent);
+    }
+    & > blockquote > p:only-child {
+      flex: 1;
+      min-width: 0;
+    }
+    & > details:not([class]) {
+      background: color-mix(in srgb, var(--tui-surface) 78%, transparent);
+      border: 0;
+      box-shadow: none;
+      border-radius: 15px;
+      padding: 7px 14px;
+    }
+  }
+  html[data-tui-chat] #send_form {
+    padding: 7px 9px;
+    box-shadow: none;
+    border: none;
+    background: var(--tui-bg);
+  }
+  html[data-tui-chat] #send_form #send_textarea {
+    background: var(--tui-surface);
+    border: 1px solid color-mix(in srgb, var(--tui-linecolor) 60%, transparent);
+    border-radius: 23px;
+  }
+  html[data-tui-chat] #send_form :is(#send_but, #mes_stop) {
+    margin-inline-start: 5px;
+  }
+  html[data-tui-chat] #tui-return {
+    border: none;
+    background: var(--tui-bg);
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) {
+    border: 0;
+    border-radius: 0;
+    padding: 0 14px 12px;
+    & > div:has(> #WI_panel_pin_div) {
+      padding: 12px 14px;
+      min-height: 75px;
+      border-radius: 20px;
+      background:
+        linear-gradient(95deg, var(--tui-surface) 18%, transparent 76%),
+        var(--tui-scenery, none) center 46% / cover,
+        var(--tui-surface);
+    }
+    & h3 {
+      font: 600 23px var(--tui-heading);
+      letter-spacing: 0.1em;
+    }
+    & #tui-manage {
+      border: none;
+      border-radius: 24px;
+      box-shadow: none;
+      min-height: 38px;
+      font-size: 13px;
+      background: color-mix(in srgb, var(--tui-surface) 88%, transparent);
+    }
+    & #world_popup #world_editor_select + .select2 .select2-selection {
+      border: 0;
+      border-radius: 14px;
+      font-size: 17px;
+      background: var(--tui-surface);
+    }
+    & #world_popup :is(#world_info_search, #world_info_sort_order) {
+      border: 0;
+      border-radius: 15px;
+      padding-inline: 13px;
+    }
+    & #world_popup #world_popup_new {
+      border: 0;
+      border-radius: 16px;
+    }
+    & #world_popup #world_info_pagination .paginationjs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      color: var(--tui-muted);
+    }
+    & #world_info_pagination .paginationjs-nav {
+      font: 500 13px var(--tui-ui);
+      letter-spacing: 0.03em;
+    }
+    & #world_info_pagination .paginationjs-pages li {
+      border: 0;
+      box-shadow: none;
+      background: none;
+      margin: 0;
+    }
+    & #world_info_pagination .paginationjs-pages li a {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 34px;
+      font-size: 15px;
+      background: none;
+      border: 0;
+    }
+    & #world_info_pagination .paginationjs-size-changer select {
+      font-size: 13px;
+      border: none;
+      background: none;
+      color: var(--tui-muted);
+    }
+    & #world_popup_entries_list {
+      padding: 3px 9px 10px;
+      background: var(--tui-surface);
+      border-radius: 20px;
+    }
+    & #world_popup_entries_list:empty {
+      background: none;
+    }
+    & #world_popup_entries_list > .world_entry {
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--tui-linecolor) 65%, transparent);
+      background: none;
+      margin: 0;
+    }
+    & #world_popup_entries_list > .world_entry:last-child {
+      border: none;
+    }
+    & #world_popup_entries_list .world_entry_form {
+      padding: 6px 0;
+    }
+    & #world_popup_entries_list .world_entry .world_entry_thin_controls {
+      gap: 1px;
+    }
+    & #world_popup_entries_list .world_entry .world_entry_thin_controls > .inline-drawer-toggle {
+      order: 3;
+      display: grid;
+      place-items: center;
+      min-width: 32px;
+    }
+    & #world_popup_entries_list .world_entry .world_entry_thin_controls > .inline-drawer-toggle::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+    }
+    & #world_popup_entries_list .world_entry .world_entry_thin_controls > .inline-drawer-toggle.up::before {
+      transform: rotate(225deg);
+    }
+    & #world_popup_entries_list .WIEntryTitleAndStatus textarea[name='comment'] {
+      font: 550 17px/1.35 var(--tui-heading);
+      padding-left: 8px;
+      color: var(--tui-ink);
+    }
+    & #world_popup_entries_list .WIEntryTitleAndStatus select[name='entryStateSelector'] {
+      background: none;
+      border: 0;
+      font-size: 13px;
+    }
+    & #world_popup_entries_list .killSwitch {
+      font-size: 19px;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-tui]:not([data-tui-speed='reduced'])
+    #top-settings-holder[data-tui-menu]
+    :is(#tui-atlas, .drawer-toggle) {
+    animation: tui-in 0.18s ease-out;
+  }
+}
+@keyframes tui-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#tui-veil {
+  display: none;
+}
+@media (max-width: 1000px) {
+  html[data-tui-simple][data-tui-chat] #top-settings-holder[data-tui-menu]:has(> #tui-atlas) {
+    & > .drawer > .drawer-toggle > .drawer-icon[data-tui-label]::before {
+      content: '';
+      display: block;
+      background: currentColor;
+      mask: var(--tui-sign) center/contain no-repeat;
+    }
+    & [data-tui-label='预设'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h6m4 0h8M3 12h10m4 0h4M3 18h2m4 0h12M9 6a2 2 0 1 0 4 0 2 2 0 0 0-4 0M13 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0M5 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='连接'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3v5m6-5v5M5 8h14m-12 0v4a5 5 0 0 0 10 0V8m-5 9v4'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='上下文'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v12H9l-5 4v-4H3zM7 9h10M7 13h6'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='世界书'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14M6 9l2 1M6 13l2 1'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='设置'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l3 2h4v4l2 3-2 3v4h-4l-3 2-3-2H5v-4l-2-3 2-3V5h4zM8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='背景'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M3 16l5-5 4 4 4-4 5 5M13 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='扩展'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6a2.2 2.2 0 1 1 4 0h6v6a2.2 2.2 0 1 0 0 4v6h-6a2.2 2.2 0 1 0-4 0H4v-6a2.2 2.2 0 1 1 0-4z'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='身份'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21q0-6 8-6t8 6'/%3E%3C/svg%3E");
+    }
+    & [data-tui-label='角色'] {
+      --tui-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M2 20q0-5 6.5-5T15 20M16 5q6 3 0 6M17 15q5 1 5 5'/%3E%3C/svg%3E");
+    }
+  }
+}
