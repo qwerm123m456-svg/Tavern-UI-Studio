@@ -154,6 +154,8 @@ export const defaults = {
   repair: false,
   expand: false,
   overrides: {},
+  tints: {},
+  pins: [],
   ...Object.fromEntries(Object.keys(areas).map((k) => [k, true])),
 };
 export const enums = {
@@ -193,6 +195,12 @@ export function nameOK(x) {
     !['__proto__', 'constructor', 'prototype'].includes(x)
   );
 }
+function validateColors(v) {
+  if (!record(v)) fail();
+  for (const [t, c] of Object.entries(v)) {
+    if (!Object.hasOwn(colorLabels, t) || typeof c !== 'string' || !/^#[a-f0-9]{6}$/i.test(c)) fail();
+  }
+}
 export function settings(input) {
   if (!record(input)) fail();
   for (const [k, v] of Object.entries(input)) {
@@ -210,21 +218,38 @@ export function settings(input) {
         fail();
     } else if (k === 'custom') {
       if (v !== '' && !nameOK(v)) fail();
-    } else if (k === 'overrides') {
+    } else if (k === 'pins') {
+      if (
+        !Array.isArray(v) ||
+        v.length > 32 ||
+        new Set(v).size !== v.length ||
+        v.some((x) => typeof x !== 'string' || !/^p[0-9a-f]{16}$/.test(x))
+      )
+        fail();
+    } else if (k === 'tints') {
       if (!record(v)) fail();
-      for (const [t, c] of Object.entries(v)) {
-        if (!Object.hasOwn(colorLabels, t) || typeof c !== 'string' || !/^#[a-f0-9]{6}$/i.test(c)) fail();
+      for (const [id, map] of Object.entries(v)) {
+        if (!Object.hasOwn(themes, id.slice(0, -1)) || !/[01]$/.test(id)) fail();
+        validateColors(map);
       }
+    } else if (k === 'overrides') {
+      validateColors(v);
     } else if (typeof v !== 'boolean') fail();
   }
-  return { ...defaults, ...input, overrides: { ...input.overrides } };
+  return {
+    ...defaults,
+    ...input,
+    overrides: { ...input.overrides },
+    pins: [...(input.pins || [])],
+    tints: structuredClone(input.tints || {}),
+  };
 }
 export function config(raw = { version: 1 }) {
   if (!record(raw)) fail();
   if (raw.version === 0 && Object.keys(raw).every((k) => ['version', 'theme', 'layout'].includes(k)))
     raw = { version: 1, current: { theme: raw.theme, layout: raw.layout } };
   if (
-    raw.version !== 1 ||
+    ![1, 2].includes(raw.version) ||
     Object.keys(raw).some((k) => !['version', 'current', 'saved', 'stars'].includes(k))
   )
     fail();
@@ -237,26 +262,47 @@ export function config(raw = { version: 1 }) {
     stars.some((x) => !Object.hasOwn(themes, x))
   )
     fail();
+  function upgrade(value) {
+    const s = settings(value);
+    if (raw.version === 1) {
+      if (s.layout === 'bubble' && s.format === 'auto') s.format = 'bubble';
+      if (s.format === 'compact' || (s.edition === 'lanes' && s.format === 'auto')) {
+        s.format = 'novel';
+        s.density = 'tight';
+      }
+    }
+    if (Object.keys(s.overrides).length) {
+      const night = globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches || false;
+      s.tints[colorSlot(s, night)] = s.overrides;
+      s.overrides = {};
+    }
+    return s;
+  }
   const names = new Set();
   return {
-    version: 1,
-    current: settings(current),
+    version: 2,
+    current: upgrade(current),
     stars: [...new Set(stars)],
     saved: saved.map((x) => {
       if (!record(x) || Object.keys(x).length !== 2 || !nameOK(x.name) || names.has(x.name)) fail();
       names.add(x.name);
-      return { name: x.name, value: settings(x.value) };
+      return { name: x.name, value: upgrade(x.value) };
     }),
   };
 }
+export function colorSlot(s, night) {
+  const dark =
+    s.mode === 'native'
+      ? ['obsidian', 'aurora', 'nocturne', 'neon'].includes(s.theme)
+      : s.mode === 'system'
+        ? night
+        : s.mode === 'dark';
+  return s.theme + (dark ? '1' : '0');
+}
 export function palette(s, night) {
   const t = themes[s.theme],
-    dark =
-      s.mode === 'native'
-        ? ['obsidian', 'aurora', 'nocturne', 'neon'].includes(s.theme)
-        : s.mode === 'system'
-          ? night
-          : s.mode === 'dark';
+    slot = colorSlot(s, night),
+    dark = slot.endsWith('1');
   const [bg, surface, ink, muted, accent, speech, edge] = t[dark ? 5 : 6].split(' ').map((x) => '#' + x);
   return {
     bg,
@@ -268,6 +314,7 @@ export function palette(s, night) {
     edge,
     quote: muted,
     danger: dark ? '#ffacac' : '#a52938',
+    ...s.tints?.[slot],
     ...s.overrides,
     dark,
   };

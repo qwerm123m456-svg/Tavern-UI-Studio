@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "current": {
     "theme": "plain",
     "navigation": "dual",
@@ -8,6 +8,7 @@
     "format": "novel",
     "turn": "scroll",
     "size": 18,
+    "tints": {"plain0":{"accent":"#1e6573","ink":"#1b3344"}},
     "line": 1.8,
     "gutter": 6
   },

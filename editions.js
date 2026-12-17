@@ -5,25 +5,22 @@ export const editions = {
   story: ['书卷', '插画开篇', 'chronicle', 'novel'],
   scene: ['对白', '轻盈对话', 'reverie', 'bubble'],
   notes: ['编织', '设定速查', 'nocturne', 'novel'],
-  lanes: ['航线', '多会话切换', 'aurora', 'compact'],
+  lanes: ['航线', '多会话切换', 'aurora', 'novel'],
 };
-export const formats = { auto: '随方案', novel: '小说式', bubble: '气泡', compact: '紧凑' };
+export const formats = { auto: '随搭配', novel: '小说', bubble: '气泡' };
 export const turns = { scroll: '上下滚动', vertical: '上下翻页', horizontal: '左右翻页' };
 export const resolveFormat = (s) =>
-  s.format !== 'auto' ? s.format : s.layout === 'bubble' ? 'bubble' : editions[s.edition][3];
+  s.format === 'auto' ? editions[s.edition][3] : s.format === 'compact' ? 'novel' : s.format;
 export function useEdition(s, id) {
-  Object.assign(s, {
-    edition: id,
-    theme: editions[id][2],
-    layout: 'full',
-    mode: 'native',
-    chat: true,
-    enabled: true,
-    simple: true,
-    overrides: {},
-    roundOverride: false,
-  });
+  s.edition = id;
+  s.theme = editions[id][2];
 }
+export const layouts = {
+  full: ['满幅阅读', '头像置顶，正文通栏', { layout: 'full', avatar: 'top', format: 'novel' }],
+  compact: ['紧凑经典', '侧置头像，缩小消息间距', { layout: 'compact', avatar: 'side', density: 'tight' }],
+  focus: ['沉浸阅读', '只隐藏顶部导航', { layout: 'focus' }],
+  bubble: ['聊天气泡', '保留当前头像位置', { layout: 'bubble', format: 'bubble' }],
+};
 export function options(key, items) {
   return (
     '<div class="tui-picks" role="group" aria-label="' +
@@ -53,10 +50,22 @@ export function holdPosition() {
   if (!c || !c.clientHeight) return () => {};
   const rect = c.getBoundingClientRect(),
     end = c.scrollHeight - c.clientHeight - c.scrollTop < 4;
-  const el = document
+  let el = document
     .elementsFromPoint(rect.left + rect.width * 0.5, rect.top + 10)
     .map((x) => x.closest('#chat>.mes'))
     .find(Boolean);
+  if (!el && !end) {
+    // A modal masks hit-testing. Find the visible message without scanning the entire chat.
+    const rows = c.children;
+    let lo = 0,
+      hi = rows.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (rows[mid].getBoundingClientRect().bottom <= rect.top + 8) lo = mid + 1;
+      else hi = mid;
+    }
+    if (rows[lo]?.matches('.mes')) el = rows[lo];
+  }
   const y = el?.getBoundingClientRect().top;
   return () => {
     if (!c.isConnected || !c.clientHeight) return;

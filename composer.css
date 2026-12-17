@@ -1,5 +1,7 @@
 /* Keep only the current action and the text field prominent while composing. */
-#tui-kit {
+#tui-kit,
+#tui-organize,
+#tui-all-tools {
   display: none;
 }
 @media (max-width: 1000px) {
@@ -42,23 +44,6 @@
     }
     & #tui-kit svg {
       transition: transform 0.16s ease;
-    }
-    & #tui-kit span {
-      position: absolute;
-      right: -2px;
-      top: -3px;
-      border: 2px solid var(--tui-bg);
-      min-width: 19px;
-      box-sizing: border-box;
-      border-radius: 12px;
-      padding: 0 3px;
-      font: 650 11px/15px var(--tui-ui);
-      background: var(--tui-accent);
-      color: var(--tui-bg);
-    }
-    & #tui-kit span:empty,
-    &[data-tui-open] #tui-kit span {
-      display: none;
     }
     &[data-tui-open] #tui-kit svg {
       transform: rotate(45deg);
@@ -175,7 +160,7 @@
       & #leftSendForm,
       &
         #rightSendForm
-        > :is(button, div, a, [role='button']):not(
+        > :is(.interactable.fa-solid, button[data-plugin]):not(
           #send_but,
           #mes_stop,
           #mes_impersonate,
@@ -293,7 +278,81 @@
     &[data-tui-open] #send_textarea {
       max-height: clamp(48px, calc(var(--tui-vh) - 355px), 160px);
     }
+    & [data-tui-pinned] {
+      order: var(--tui-order) !important;
+      box-shadow: inset 0 -2px var(--tui-accent) !important;
+    }
     &[data-tui-open] {
+      & #rightSendForm,
+      & #leftSendForm {
+        display: contents;
+      }
+      & #nonQRFormItems {
+        column-gap: var(--kit-gap);
+        row-gap: 0;
+      }
+      & #leftSendForm :is(#options_button, #extensionsMenuButton) {
+        order: -2;
+        flex: 1;
+        min-width: 39px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--kit-shade);
+        gap: 4px;
+      }
+      & #leftSendForm :is(#options_button, #extensionsMenuButton)::after {
+        content: none;
+      }
+      & #rightSendForm > :not(.stscript_btn, #mes_stop, #send_but, #mes_continue, #mes_impersonate) {
+        order: -1;
+        max-width: 100%;
+      }
+      & #nonQRFormItems::before {
+        content: '';
+        order: 0;
+        flex: 0 0 100%;
+        height: 6px;
+      }
+      & #rightSendForm > :is(.stscript_btn, #mes_stop, #send_but, #mes_continue, #mes_impersonate) {
+        order: 4;
+      }
+      & #tui-kit {
+        order: 1;
+      }
+      & #tui-organize,
+      & #tui-all-tools:not([hidden]) {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        order: -2;
+        min-height: 44px;
+        padding: 0 8px;
+        border: none;
+        border-radius: 12px;
+        color: var(--tui-accent);
+        font: 550 14px var(--tui-ui);
+        background: var(--tui-wash);
+        cursor: pointer;
+      }
+      & #tui-organize {
+        background: none;
+      }
+      & > [data-tui-shelf='main']:is(#qr--bar, #qr-bar, #tt-custom-qr-strip, .qr--buttons) {
+        max-height: clamp(48px, calc(var(--tui-vh) - 390px), 178px);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+        align-items: stretch;
+      }
+      &:not([data-tui-more])
+        > [data-tui-shelf='main']:is(#qr--bar, #qr-bar, #tt-custom-qr-strip, .qr--buttons) {
+        max-height: 48px;
+        scroll-snap-type: y proximity;
+      }
+      &:not([data-tui-more]) > [data-tui-shelf='extra'] {
+        display: none !important;
+      }
+      & .qr--button {
+        scroll-snap-align: start;
+      }
       border-top: var(--tui-hair);
       padding-top: 10px;
     }

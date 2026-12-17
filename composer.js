@@ -1,10 +1,11 @@
+import { toolItems } from './pins.js';
 // Leave the host input, script buttons and their event delegates in their original containers.
 const bars = '#qr--bar,#qr-bar,#tt-custom-qr-strip,.qr--buttons';
 const actions = '.qr--button,button,[role=button],.menu_button';
 const reserved = '#nonQRFormItems,#chat_generation_status,#file_form,#dialogue_del_mes';
 const mobile = '(max-width:1000px)';
 
-export function composer(signal) {
+export function composer(signal, api) {
   const form = document.getElementById('send_form');
   const row = document.getElementById('nonQRFormItems');
   const input = document.getElementById('send_textarea');
@@ -23,10 +24,44 @@ export function composer(signal) {
   button.type = 'button';
   button.innerHTML =
     '<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg><span aria-hidden="true"></span>';
-  const badge = button.lastElementChild;
+  button.lastElementChild.remove();
+  const manage = document.createElement('button'),
+    more = document.createElement('button');
+  manage.type = more.type = 'button';
+  manage.id = 'tui-organize';
+  more.id = 'tui-all-tools';
+  manage.textContent = '管理';
+  manage.onclick = () => api.open('pins');
+  more.onclick = () => {
+    form.toggleAttribute('data-tui-more');
+    announce();
+  };
+  const ordered = new Set();
+  function clearOrder() {
+    for (const el of ordered) {
+      el.style.removeProperty('--tui-order');
+      delete el.dataset.tuiPinned;
+    }
+    ordered.clear();
+  }
+  let pins = '';
+  let composing = false;
+  input.addEventListener('compositionstart', () => (composing = true), { signal });
+  input.addEventListener('compositionend', () => (composing = false), { signal });
+  button.addEventListener(
+    'mousedown',
+    (e) => {
+      if (composing) e.preventDefault();
+    },
+    { signal },
+  );
   const opened = () => form.hasAttribute('data-tui-open');
   function announce() {
     const title = opened() ? '收起工具' : '展开聊天菜单、扩展与快捷工具';
+    const all = form.hasAttribute('data-tui-more');
+    more.hidden = !count;
+    more.textContent = all ? '收起' : '全部 ' + count;
+    more.setAttribute('aria-expanded', String(all));
     button.title = title;
     button.setAttribute('aria-label', title + (count ? '，' + count + ' 个快捷入口' : ''));
     button.setAttribute('aria-expanded', String(opened()));
@@ -38,6 +73,8 @@ export function composer(signal) {
     const chat = document.getElementById('chat');
     const atBottom = chat && chat.scrollHeight - chat.clientHeight - chat.scrollTop < 3;
     form.toggleAttribute('data-tui-open', value);
+    form.removeAttribute('data-tui-more');
+    if (value) for (const shelf of marked) shelf.scrollTop = 0;
     if (atBottom) chat.scrollTop = chat.scrollHeight;
     announce();
   }
@@ -87,15 +124,23 @@ export function composer(signal) {
     marked.clear();
     for (const el of next) marked.add(el);
     count = entries.size;
-    badge.textContent = count > 99 ? '99+' : count ? String(count) : '';
+    clearOrder();
+    const order = api.get().pins;
+    if (order.length)
+      for (const { n, key } of toolItems()) {
+        const i = order.indexOf(key);
+        if (i < 0) continue;
+        n.dataset.tuiPinned = '';
+        n.style.setProperty('--tui-order', String(i - 40));
+        ordered.add(n);
+      }
     announce();
   }
   const queue = () => {
     if (!frame && running) frame = requestAnimationFrame(refresh);
   };
   const observer = new MutationObserver((records) => {
-    if (records.some((r) => r.target !== badge && !row.contains(r.target) && !r.target.closest?.(reserved)))
-      queue();
+    if (records.some((r) => !row.contains(r.target) && !r.target.closest?.(reserved))) queue();
   });
   function stop() {
     running = false;
@@ -105,6 +150,10 @@ export function composer(signal) {
     for (const el of marked) delete el.dataset.tuiShelf;
     marked.clear();
     button.remove();
+    more.remove();
+    manage.remove();
+    clearOrder();
+    form.removeAttribute('data-tui-more');
     delete form.dataset.tuiComposer;
     delete form.dataset.tuiOpen;
   }
@@ -116,6 +165,7 @@ export function composer(signal) {
     if (!running) {
       running = true;
       row.prepend(button);
+      row.append(manage, more);
       observer.observe(form, { childList: true, subtree: true, attributeFilter: ['hidden', 'class'] });
     }
     form.dataset.tuiComposer = mode;
@@ -133,7 +183,9 @@ export function composer(signal) {
       { signal, passive: true },
     );
   }
-  button.onclick = () => toggle(!opened());
+  button.onclick = () => {
+    if (!composing) toggle(!opened());
+  };
   const fold = () => {
     if (running && opened()) toggle(false);
   };
@@ -154,6 +206,15 @@ export function composer(signal) {
   signal.addEventListener('abort', stop, { once: true });
   return (s) => {
     const next = s.chat ? s.composer : 'native';
+    const updated = pins !== s.pins.join(',');
+    pins = s.pins.join(',');
+    if (updated && running && mode === next) {
+      refresh();
+      for (const shelf of marked) {
+        shelf.scrollTop = 0;
+        shelf.scrollLeft = 0;
+      }
+    }
     if (mode !== next) {
       mode = next;
       sync();

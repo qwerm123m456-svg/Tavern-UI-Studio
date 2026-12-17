@@ -646,3 +646,73 @@ html[data-tui-edition='story'][data-tui-format='novel']
     scroll-padding-block: 60px;
   }
 }
+
+#tui-layer {
+  & .quick-size {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  & .quick-size b {
+    font-weight: 550;
+    margin-right: auto;
+  }
+  & .quick-size button {
+    width: 44px;
+    background: var(--tui-surface);
+    font-size: 19px;
+  }
+  & .quick-size output {
+    width: 74px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  & .tui-read-link button {
+    margin: 12px 0 2px;
+    width: 100%;
+    background: var(--tui-wash);
+    color: var(--tui-accent);
+  }
+  & button:disabled {
+    opacity: 0.5;
+  }
+  & section[hidden] {
+    display: none;
+  }
+  & .tui-bottom {
+    bottom: calc(-15px - env(safe-area-inset-bottom, 0px));
+  }
+  & .tui-bottom button {
+    min-width: 0;
+  }
+}
+#tui-world-style {
+  display: none;
+}
+@media (max-width: 1000px) {
+  html[data-tui-pages~='world'] #WorldInfo #tui-world-style {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 42px;
+    border: 0;
+    background: none;
+    color: var(--tui-accent);
+    padding: 0;
+    flex: none;
+    cursor: pointer;
+  }
+  html[data-tui-pages~='world'] #WorldInfo #tui-linked {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    background: var(--tui-surface);
+    color: var(--tui-accent);
+    border-radius: 16px;
+    border: 0;
+  }
+  html[data-tui-pages~='world'] #WorldInfo:has(#tui-manage) > div:has(> #WI_panel_pin_div) {
+    flex-wrap: wrap;
+  }
+}

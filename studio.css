@@ -580,3 +580,379 @@
     linear-gradient(90deg, var(--paper), transparent),
     url(art/harbor.png) 100% 50%/201% 304%;
 }
+
+/* Task directory and detail pages */
+#tui-studio {
+  --line: color-mix(in srgb, var(--tui-edge) 25%, var(--tui-surface));
+  --tui-material: var(--tui-surface);
+  --tui-hair: 1px solid var(--line);
+  --tui-linecolor: var(--line);
+  font: 400 15px/1.5 var(--tui-ui);
+  & [hidden] {
+    display: none !important;
+  }
+  & header {
+    padding: 9px 15px;
+    gap: 7px;
+    border-bottom: var(--tui-hair);
+    background: var(--tui-bg);
+  }
+  & header strong {
+    flex: 1;
+    min-width: 0;
+    font: 650 20px/1.4 var(--tui-heading);
+    letter-spacing: 0.04em;
+  }
+  & header .row {
+    min-height: 40px;
+    margin: 0;
+  }
+  & header :is(button, button[data-act='close']) {
+    background: none;
+    color: var(--tui-ink);
+    font: 400 26px/1 system-ui;
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+    border: none;
+  }
+  & header button[data-act='close'] {
+    background: var(--wash);
+    border-radius: 50%;
+    min-height: 36px;
+    width: 36px;
+    min-width: 36px;
+    font-size: 21px;
+  }
+  & header button[data-act='back'] {
+    margin-left: -10px;
+    font-size: 32px;
+  }
+  & .shell {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+  }
+  & aside {
+    display: none;
+  }
+  & main,
+  & #compare {
+    min-width: 0;
+    flex: 1;
+    padding: 15px 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  & #compare .sample {
+    padding: 14px;
+  }
+  & .find {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-inline: 13px;
+    background: var(--wash);
+    border-radius: 14px;
+    color: var(--tui-muted);
+    margin-bottom: 10px;
+  }
+  & #tui-query {
+    flex: 1;
+    cursor: text;
+    min-height: 46px;
+    background: none;
+    border: none;
+    color: var(--tui-ink);
+    font-size: 16px;
+    outline-offset: 0;
+  }
+  & .destination {
+    display: flex;
+    width: 100%;
+    min-height: 64px;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 4px;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    text-align: left;
+    & > i {
+      font-size: 17px;
+      color: var(--tui-accent);
+      background: var(--wash);
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border-radius: 14px;
+    }
+    & span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    & strong {
+      font: 600 16px/1.45 var(--tui-ui);
+    }
+    & small {
+      margin-top: 3px;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    & b {
+      font: 400 22px/1 system-ui;
+      color: var(--tui-muted);
+    }
+    &:hover,
+    &[aria-current='page'] {
+      background: var(--wash);
+    }
+  }
+  & h4 {
+    margin: 16px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & h4:first-child {
+    margin-top: 0;
+  }
+  & .sample {
+    margin: 0 0 12px;
+    padding: 14px 17px;
+    border-radius: 17px;
+    border: 0;
+    background: linear-gradient(135deg, var(--tui-surface), var(--wash));
+  }
+  & section {
+    padding: 6px 13px;
+    margin: 7px 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  & details {
+    margin-block: 9px;
+    border-radius: 15px;
+  }
+  & summary {
+    color: var(--tui-ink);
+    font-size: 15px;
+    min-height: 46px;
+  }
+  & .row,
+  & .range {
+    min-height: 54px;
+  }
+  & .row select {
+    background: transparent;
+    border: 0;
+    color: var(--tui-accent);
+    text-align: right;
+    max-width: 60%;
+    padding: 5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & .row select option {
+    background: var(--tui-surface);
+    color: var(--tui-ink);
+  }
+  & .range {
+    gap: 4px;
+  }
+  & .range button,
+  .tint button {
+    background: transparent;
+    width: 33px;
+    padding: 0;
+    border: none;
+    font-size: 18px;
+    color: var(--tui-accent);
+  }
+  & .range span {
+    width: 64px;
+  }
+  & .range output {
+    width: 46px;
+    font-size: 13px;
+  }
+  & .tint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 7px;
+  }
+  & .tint + .tint,
+  & .diff + .diff,
+  & .pin-row + .pin-row {
+    border-top: 1px solid var(--line);
+  }
+  & .tint label {
+    flex: 1;
+  }
+  & .tint input[type='color'] {
+    width: 44px;
+    height: 42px;
+    border: 0;
+    padding: 2px;
+    cursor: pointer;
+  }
+  & .tint input[type='color']::-webkit-color-swatch {
+    border-radius: 11px;
+    border: 1px solid var(--line);
+  }
+  & input[data-hex] {
+    font: 500 16px/1.3 var(--tui-code);
+    cursor: text;
+    width: 103px;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+  & [aria-invalid='true'] {
+    border-color: var(--tui-danger);
+    color: var(--tui-danger);
+  }
+  & .pin-row,
+  & .diff {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+  & .pin-row span,
+  .diff span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  & .diff span {
+    text-align: right;
+    color: var(--tui-accent);
+  }
+  & .pin-row button {
+    font-size: 13px;
+    padding: 4px;
+    flex: none;
+  }
+  & button:disabled {
+    opacity: 0.56;
+    cursor: default;
+  }
+  & .reset button {
+    color: var(--tui-muted);
+    background: none;
+    border: none;
+    font-size: 14px;
+  }
+  & button[data-act='wipe'] {
+    color: var(--tui-danger);
+  }
+  & .actions {
+    margin: 10px 0;
+  }
+  & button:is([data-act='apply'], [data-act='order']) {
+    background: var(--tui-accent);
+    color: var(--tui-bg);
+  }
+  & .entry-demo {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 10px;
+  }
+  & .entry-demo b {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--wash);
+    font-size: 20px;
+  }
+  & .entry-demo b:last-child {
+    background: var(--tui-accent);
+    color: var(--tui-bg);
+  }
+  & .entry-demo span {
+    flex: 1;
+    background: var(--tui-surface);
+    padding: 10px 14px;
+    border: var(--tui-hair);
+    border-radius: 22px;
+    color: var(--tui-muted);
+  }
+  & footer {
+    min-height: 42px;
+    padding: 4px 16px;
+  }
+  & footer button {
+    color: var(--tui-accent);
+    font-size: 14px;
+  }
+  & #tui-result:empty {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  #tui-studio {
+    width: 100%;
+    height: var(--tui-vh, 100dvh);
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    border-radius: 0;
+    border: none;
+  }
+}
+@media (max-width: 360px) {
+  #tui-studio main {
+    padding-inline: 11px;
+  }
+  #tui-studio .tint {
+    gap: 4px;
+  }
+  #tui-studio .saved {
+    flex-wrap: wrap;
+  }
+  #tui-studio .destination {
+    min-height: 58px;
+    padding-block: 8px;
+  }
+}
+@media (min-width: 880px) {
+  #tui-studio:not([data-view='home']) {
+    width: min(880px, 96vw);
+  }
+  #tui-studio:not([data-view='home']) aside {
+    display: block;
+    flex: 0 0 280px;
+    overflow: auto;
+    border-right: var(--tui-hair);
+    padding: 12px 14px;
+  }
+  #tui-studio:not([data-view='home']) aside .destination strong {
+    font-size: 15px;
+  }
+}
+
+#tui-studio .tui-found {
+  background: var(--wash);
+  outline: 1px solid var(--tui-accent);
+  border-radius: 10px;
+}
+#tui-studio .destination small {
+  opacity: 1;
+}
+#tui-studio .destination:hover {
+  border-radius: 14px;
+}
+#tui-studio header [data-act='back'] {
+  font-family: system-ui;
+}
+#tui-studio .row select {
+  appearance: auto;
+  padding-inline: 3px;
+}

@@ -11,7 +11,7 @@ const paint = icon(
 );
 export function shortcuts(launch, signal, api) {
   const indexBook = bookIndex(signal);
-  const updateComposer = composer(signal);
+  const updateComposer = composer(signal, api);
   const nav = document.querySelector('#top-settings-holder'),
     title = document.querySelector('#WorldInfo #WI_panel_pin_div')?.parentElement;
   const hero = document.createElement('div');
@@ -66,8 +66,14 @@ export function shortcuts(launch, signal, api) {
   const ctx = SillyTavern.getContext(),
     event = ctx.eventTypes?.CHAT_CHANGED;
   if (event && ctx.eventSource?.removeListener) {
-    ctx.eventSource.on(event, updateName);
-    signal.addEventListener('abort', () => ctx.eventSource.removeListener(event, updateName), {
+    const onSwitch = () => {
+      updateName();
+      panel.close();
+      restore();
+      api.switched();
+    };
+    ctx.eventSource.on(event, onSwitch);
+    signal.addEventListener('abort', () => ctx.eventSource.removeListener(event, onSwitch), {
       once: true,
     });
   }
@@ -115,6 +121,13 @@ export function shortcuts(launch, signal, api) {
   linked.textContent = '关联';
   linked.title = '查看世界书关联来源';
   linked.onclick = panel.sources;
+  const display = document.createElement('button');
+  display.type = 'button';
+  display.id = 'tui-world-style';
+  display.title = '世界书显示';
+  display.setAttribute('aria-label', '世界书显示');
+  display.innerHTML = icon('M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zm6 10h4v4h-4z');
+  display.onclick = () => api.open('world');
   const rail = document.createElement('div');
   rail.id = 'tui-rail';
   const rails = {
@@ -255,12 +268,13 @@ export function shortcuts(launch, signal, api) {
       scrim.remove();
       tools.remove();
       linked.remove();
+      display.remove();
       rail.remove();
       close();
     },
     { once: true },
   );
-  return (s) => {
+  const update = (s) => {
     updateComposer(s);
     indexBook(s);
     if (s.parallel && form && window.ResizeObserver && !resize) {
@@ -291,11 +305,18 @@ export function shortcuts(launch, signal, api) {
       scrim.remove();
       close();
     }
-    if (s.world && s.simple && title) {
-      if (!tools.isConnected) title.append(linked, tools);
+    if (s.world && title) {
+      if (!display.isConnected) title.append(display, linked);
+      if (s.simple && !tools.isConnected) title.append(tools);
+      if (!s.simple) tools.remove();
     } else {
       tools.remove();
       linked.remove();
+      display.remove();
     }
   };
+  update.read = () => {
+    if (!strip.isConnected) landscape.click();
+  };
+  return update;
 }

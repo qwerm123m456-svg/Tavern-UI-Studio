@@ -1,4 +1,4 @@
-import { formats, turns, options, editions } from './editions.js';
+import { formats, turns, options, resolveFormat } from './editions.js';
 
 export const navigations = { dual: '双入口', native: '原生顶栏', side: '右侧栏' };
 const drawers = [
@@ -16,12 +16,10 @@ const drawers = [
 const $ = (id) => document.getElementById(id);
 const btn = (id, name, glyph) =>
   `<button type="button" data-jump="${id}"><i class="fa-solid fa-${glyph}" aria-hidden="true"></i><span>${name}</span></button>`;
-const navButtons = () =>
-  Object.entries(navigations)
-    .map(([k, name]) => `<button type="button" data-navigation="${k}">${name}</button>`)
-    .join('');
 export function navigation(api, signal, read, showNative) {
-  let d, timer;
+  let d,
+    timer,
+    fromSide = false;
   const getIcon = (id) => $(id)?.querySelector(':scope > .drawer-toggle > .drawer-icon');
   function close() {
     if (!d) return;
@@ -38,10 +36,14 @@ export function navigation(api, signal, read, showNative) {
     { once: true },
   );
   function jump(id) {
+    const side = d?.classList.contains('tui-side');
     close();
-    if (id === 'appearance') return api.open(0);
-    if (id === 'layout') return api.open(1);
-    if (id === 'font') return api.open(2);
+    if (id === 'reading') {
+      fromSide = true;
+      return open(false, true);
+    }
+    if (['home', 'appearance', 'messages', 'font'].includes(id))
+      return api.open(id === 'font' ? 'reading' : id, () => open(!!side, fromSide));
     if (id === 'read') return read();
     if (id === 'original') return showNative();
     if (id === 'parallel') return $('pt-launcher')?.click();
@@ -85,20 +87,47 @@ export function navigation(api, signal, read, showNative) {
       },
       { once: true },
     );
+    const leave = () => {
+      const back = el.classList.contains('tui-quick') && fromSide;
+      close();
+      if (back) open(true);
+    };
+    el.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      leave();
+    });
     el.onclick = (e) => {
       const b = e.target.closest('button');
-      if (b?.hasAttribute('data-close')) return close();
+      if (b?.hasAttribute('data-close')) return leave();
       if (b?.dataset.jump) return jump(b.dataset.jump);
       if (e.target === el) {
         const r = el.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientY < r.top || e.clientX > r.right || e.clientY > r.bottom) close();
+        if (e.clientX < r.left || e.clientY < r.top || e.clientX > r.right || e.clientY > r.bottom) leave();
       }
       if (!b) return;
-      for (const key of ['format', 'turn', 'navigation']) {
+      if (b.dataset.bump) {
+        const s = api.get(),
+          key = b.dataset.bump,
+          delta = Number(b.dataset.delta);
+        if (!s.typography) return;
+        const value = Math.min(
+          key === 'size' ? 24 : 2.2,
+          Math.max(key === 'size' ? 12 : 1.3, Number((s[key] + delta).toFixed(2))),
+        );
+        if (s[key] !== value) api.patch({ [key]: value });
+        sync();
+        return;
+      }
+      if (b.dataset.action === 'undo') {
+        api.undo();
+        sync();
+        return;
+      }
+      for (const key of ['format', 'turn', 'mode']) {
         if (!b.dataset[key]) continue;
         api.patch({ [key]: b.dataset[key] });
         sync();
-        if (key === 'navigation') close();
+
         break;
       }
     };
@@ -108,56 +137,100 @@ export function navigation(api, signal, read, showNative) {
   function sync() {
     if (!d) return;
     const s = api.get();
-    for (const key of ['format', 'turn', 'navigation'])
+    for (const el of d.querySelectorAll('[data-readout]'))
+      el.textContent = s[el.dataset.readout] + (el.dataset.readout === 'size' ? ' px' : ' 倍');
+    const undo = d.querySelector('[data-action=undo]');
+    if (undo) undo.disabled = !api.canUndo();
+    for (const key of ['format', 'turn', 'mode'])
       for (const b of d.querySelectorAll('[data-' + key + ']'))
         b.setAttribute('aria-pressed', String(s[key] === b.dataset[key]));
   }
-  function open(full = true) {
-    const el = make(full ? '酒馆工具' : '对话显示', full ? 'side' : 'quick'),
+  function open(full = true, viaSide = false) {
+    fromSide = !full && viaSide;
+    const el = make(full ? '酒馆工具' : '阅读设置', full ? 'side' : 'quick'),
       s = api.get();
-    const links = drawers
-      .filter(([k]) => (k === 'regex' ? $('regex_container') : getIcon(k)))
-      .map((r) => btn(...r));
-    if ($('pt-launcher')) links.push(btn('parallel', '并行会话', 'layer-group'));
-    if ($('option_select_chat')) links.push(btn('history', '聊天历史', 'clock-rotate-left'));
-    if ($('option_toggle_AN')) links.push(btn('note', '作者注释', 'pen'));
-    const reading =
-      '<h4>对话显示</h4>' +
+    const links = drawers.filter(([k]) => (k === 'regex' ? $('regex_container') : getIcon(k)));
+    if ($('pt-launcher')) links.push(['parallel', '并行会话', 'layer-group']);
+    if ($('option_select_chat')) links.push(['history', '聊天历史', 'clock-rotate-left']);
+    if ($('option_toggle_AN')) links.push(['note', '作者注释', 'pen']);
+    const sections = [
+      [
+        '当前会话',
+        ['history', 'rightNavHolder', 'persona-management-button', 'WI-SP-button', 'note', 'parallel'],
+      ],
+      ['模型与写作', ['ai-config-button', 'sys-settings-button', 'advanced-formatting-button', 'regex']],
+      ['管理', ['extensions-settings-button', 'backgrounds-button', 'user-settings-button']],
+    ];
+    const directory = sections
+      .map(
+        ([n, ids]) =>
+          '<section><h4>' +
+          n +
+          '</h4><div class="tui-directory">' +
+          ids
+            .map((id) => links.find((row) => row[0] === id))
+            .filter(Boolean)
+            .map((row) => btn(...row))
+            .join('') +
+          '</div></section>',
+      )
+      .join('');
+    const readout = (key, label, step) =>
+      `<div class="quick-size"><b>${label}</b><button type="button" aria-label="减小${label}" data-bump="${key}" data-delta="-${step}">−</button><output data-readout="${key}"></output><button type="button" aria-label="增大${label}" data-bump="${key}" data-delta="${step}">＋</button></div>`;
+    const quick =
+      (s.typography
+        ? readout('size', '正文字号', 1) + readout('line', '行距', 0.05)
+        : '<small>独立排版已暂停，可在文字与阅读中开启。</small>') +
+      '<div class="tui-navs">' +
+      Object.entries({ native: '原色', light: '浅色', dark: '深色', system: '系统' })
+        .map(([k, n]) => '<button type="button" data-mode="' + k + '">' + n + '</button>')
+        .join('') +
+      '</div>' +
+      '<h4>消息样式</h4>' +
       options('format', formats) +
       '<div class="tui-links">' +
       btn('read', $('tui-return') ? '继续阅读' : '进入净读', 'book-reader') +
-      btn('font', '字体与行距', 'font') +
+      btn('font', '文字与阅读', 'font') +
+      '</div>' +
+      ($('tui-return') ? '<h4>净读翻阅</h4>' + options('turn', turns) : '') +
+      '<div class="tui-bottom"><button type="button" data-action="undo">撤销更改</button>' +
+      btn('messages', '消息与头像', 'address-card') +
       '</div>';
     el.insertAdjacentHTML(
       'beforeend',
       full
-        ? reading +
-            '<h4>导航方式</h4><div class="tui-navs">' +
-            navButtons() +
-            '</div>' +
-            '<input type="search" aria-label="查找工具" placeholder="查找酒馆功能…"><div class="tui-directory">' +
-            links.join('') +
-            '</div><small hidden>没有匹配的工具</small>' +
-            '<div class="tui-bottom">' +
+        ? '<input type="search" aria-label="查找酒馆功能" placeholder="查找酒馆功能">' +
+            directory +
+            '<small hidden>没有匹配的酒馆功能</small><div class="tui-read-link">' +
+            btn(
+              'reading',
+              '阅读设置 · ' + formats[resolveFormat(s)] + ' / ' + s.size + ' px',
+              'book-reader',
+            ) +
+            '</div><div class="tui-bottom">' +
             btn('original', '原生工具', 'bars') +
-            btn('appearance', editions[s.edition][0] + ' · 外观', 'palette') +
+            btn('home', '拾光设置', 'sliders') +
             '</div>'
-        : reading +
-            '<h4>净读 · 翻阅方式</h4>' +
-            options('turn', turns) +
-            '<small>聊天始终连续滚动。净读按屏移动会保留约一行重叠，不截断卡片。</small><div class="tui-bottom">' +
-            btn('layout', '头像与布局', 'sliders') +
-            btn('appearance', '切换方案', 'palette') +
-            '</div>',
+        : quick,
     );
     if (full) {
       const search = el.querySelector('input');
+      const alias = {
+        rightNavHolder: '角色卡群聊',
+        'WI-SP-button': '世界信息lorebookworldinfo',
+        'extensions-settings-button': '插件',
+        'sys-settings-button': 'api',
+        'persona-management-button': 'persona',
+      };
       search.oninput = () => {
+        const q = search.value.toLowerCase().trim();
         let found = false;
         for (const item of el.querySelectorAll('.tui-directory button')) {
-          item.hidden = !item.textContent.includes(search.value.trim());
+          item.hidden = !(item.textContent + (alias[item.dataset.jump] || '')).toLowerCase().includes(q);
           if (!item.hidden) found = true;
         }
+        for (const group of el.querySelectorAll('section'))
+          group.hidden = !group.querySelector('button:not([hidden])');
         el.querySelector('small').hidden = found;
       };
     }

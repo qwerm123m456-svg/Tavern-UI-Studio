@@ -24,7 +24,26 @@ function boot() {
   const urls = [],
     props = new Set(),
     data = new Set();
-  let studioTab = 0;
+  let studioTab = 'home',
+    returnTo = null,
+    previous = null,
+    lastGroup = '',
+    lastAt = 0,
+    firstSave = true;
+  const original = ctx.extensionSettings[key];
+  const legacy = original && [0, 1].includes(original.version) ? JSON.stringify(original) : '';
+  const undo = () => {
+    if (!previous) return;
+    const target = previous;
+    previous = null;
+    return change(target, '', true);
+  };
+  const requestStudio = (tab = 'home', cb = null) => {
+    studioTab = tab;
+    returnTo = cb;
+    launcher.click();
+  };
+
   let dock,
     live,
     exit,
@@ -59,11 +78,18 @@ function boot() {
   }
   function save() {
     try {
+      if (firstSave && legacy && ctx.accountStorage) {
+        if (!ctx.accountStorage.getItem('tui.backup.v1'))
+          ctx.accountStorage.setItem('tui.backup.v1', legacy);
+      }
+      firstSave = false;
       ctx.extensionSettings[key] = config(book);
       ctx.saveSettingsDebounced();
+      return true;
     } catch {
       warning = '保存失败，请导出配置后重试。';
       console.warn('[TUI] settings not saved');
+      return false;
     }
   }
   function viewport() {
@@ -116,11 +142,14 @@ function boot() {
       patch(value) {
         const b = structuredClone(book);
         Object.assign(b.current, value);
-        change(b);
+        return change(b, Object.keys(value).join());
       },
-      open(tab = 0) {
-        studioTab = tab;
-        launcher.click();
+      open: requestStudio,
+      undo,
+      canUndo: () => !!previous,
+      switched() {
+        if (document.getElementById('tui-studio')) document.getElementById('tui-studio').close('context');
+        unfix();
       },
     });
     const shell = new MutationObserver(() => {
@@ -169,7 +198,7 @@ function boot() {
     const navigation = custom ? s.navigation : 'native';
     attr('navigation', s.chat ? navigation : false);
     attr('simple', s.chat && navigation !== 'native' ? '' : false);
-    attr('art', s.illustration && s.speed !== 'reduced' ? '' : false);
+    attr('art', s.illustration && !media.matches && s.speed !== 'reduced' ? '' : false);
     attr('edition', s.chat ? s.edition : false);
     attr('format', s.chat ? resolveFormat(s) : false);
     dock({ ...s, navigation });
@@ -189,9 +218,9 @@ function boot() {
         exit.textContent = '退出';
         exit.title = '退出沉浸阅读';
         exit.onclick = () => {
-          book.current.layout = 'full';
-          apply();
-          save();
+          const next = structuredClone(book);
+          next.current.layout = 'full';
+          change(next);
         };
       }
       const form = document.querySelector('#send_textarea')?.parentElement;
@@ -203,35 +232,54 @@ function boot() {
     }
     viewport();
   }
-  function change(next) {
+  function change(next, group = '', rolling = false) {
+    const checked = config(next);
+    const now = performance.now();
+    if (!rolling && (!group || lastGroup !== group || !previous || now - lastAt > 750))
+      previous = structuredClone(book);
+    lastAt = now;
+    lastGroup = group;
     const prev = book.current;
     const restore = holdPosition();
-    book = config(next);
+    book = checked;
     if (
-      prev.repair &&
+      (prev.repair || document.querySelector('#chat [data-tui-fix]')) &&
       (!book.current.repair ||
         !book.current.chat ||
         prev.theme !== book.current.theme ||
         prev.mode !== book.current.mode ||
-        JSON.stringify(prev.overrides) !== JSON.stringify(book.current.overrides))
+        JSON.stringify(prev.tints) !== JSON.stringify(book.current.tints))
     )
       unfix();
     apply();
     restore();
-    save();
+    return save();
   }
   launcher.onclick = () => {
     if (document.getElementById('tui-studio')) return;
     const style = sheet('studio.css');
     const tab = studioTab;
-    studioTab = 0;
+    const callback = returnTo;
+    returnTo = null;
+    studioTab = 'home';
     studio({
       tab,
       get: () => structuredClone(book),
       change,
       logs,
       warning,
-      close: () => style.remove(),
+      undo,
+      canUndo: () => !!previous,
+      retry: save,
+      resetUndo: () => {
+        previous = null;
+      },
+      read: () => dock?.read?.(),
+      legacy: () => ctx.accountStorage?.getItem('tui.backup.v1') || legacy,
+      close: (reason) => {
+        style.remove();
+        if (live && reason === 'back') callback?.();
+      },
       hasPhoto: () => !!photo,
       setPhoto: (value) => {
         if (value && !safe.test(value)) throw Error('图片过大');
