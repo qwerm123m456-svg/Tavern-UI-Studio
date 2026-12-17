@@ -1,6 +1,7 @@
 import { navigation } from './navigator.js';
 import { pager } from './pager.js';
 import { bookIndex } from './book-index.js';
+import { composer } from './composer.js';
 // Add only shortcuts. Native controls remain in their original parent and order.
 const icon = (d) =>
   `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`;
@@ -10,6 +11,7 @@ const paint = icon(
 );
 export function shortcuts(launch, signal, api) {
   const indexBook = bookIndex(signal);
+  const updateComposer = composer(signal);
   const nav = document.querySelector('#top-settings-holder'),
     title = document.querySelector('#WorldInfo #WI_panel_pin_div')?.parentElement;
   const hero = document.createElement('div');
@@ -259,6 +261,7 @@ export function shortcuts(launch, signal, api) {
     { once: true },
   );
   return (s) => {
+    updateComposer(s);
     indexBook(s);
     if (s.parallel && form && window.ResizeObserver && !resize) {
       resize = new ResizeObserver(() => {

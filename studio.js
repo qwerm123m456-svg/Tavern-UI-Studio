@@ -100,6 +100,10 @@ const views = [
     group('净读翻页', options('turn', turns)) +
     note('聊天始终上下滚动。点手机顶栏的会话名进入净读，按屏翻阅仅在净读中生效。') +
     toggle('chat', '聊天界面适配') +
+    select('composer', '手机输入栏', { fold: '收进 ＋', strip: '单行快捷栏', native: '原生排列' }) +
+    note(
+      '点输入框左边的 ＋ 展开聊天菜单、魔法棒和插件。点输入框或按 Esc 收起。单行模式可左右滑动快捷按钮。',
+    ) +
     toggle('simple', '收起世界书低频管理项') +
     toggle('illustration', '主题风景插画') +
     `<div class="layouts">${Object.entries(layouts)
@@ -217,7 +221,7 @@ export function studio(api) {
   const d = document.createElement('dialog');
   d.id = 'tui-studio';
   d.setAttribute('aria-label', '拾光界面工作室');
-  d.innerHTML = `<header><span class="brand">◈</span><div><strong>拾光</strong><small>UI STUDIO　/　1.0</small></div>${toggle('enabled', '启用')}${button('close', '完成')}</header><nav>${tabs.map((x, i) => `<button data-tab="${i}">${x}</button>`).join('')}</nav><main></main><footer><span role="status"></span>${button('native', '还原原生')}</footer>`;
+  d.innerHTML = `<header><span class="brand">◈</span><div><strong>拾光</strong><small>UI STUDIO　/　1.1</small></div>${toggle('enabled', '启用')}${button('close', '完成')}</header><nav>${tabs.map((x, i) => `<button data-tab="${i}">${x}</button>`).join('')}</nav><main></main><footer><span role="status"></span>${button('native', '还原原生')}</footer>`;
   const $ = (s) => d.querySelector(s),
     all = (s) => Array.from(d.querySelectorAll(s)),
     say = (x) => ($('[role=status]').textContent = x);

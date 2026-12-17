@@ -115,6 +115,7 @@ export const limits = {
 export const defaults = {
   theme: 'plain',
   navigation: 'dual',
+  composer: 'fold',
   edition: 'paper',
   format: 'auto',
   turn: 'scroll',
@@ -158,6 +159,7 @@ export const defaults = {
 export const enums = {
   theme: Object.keys(themes),
   navigation: ['dual', 'native', 'side'],
+  composer: ['fold', 'strip', 'native'],
   edition: ['paper', 'clear', 'story', 'scene', 'notes', 'lanes'],
   format: ['auto', 'novel', 'bubble', 'compact'],
   turn: ['scroll', 'vertical', 'horizontal'],

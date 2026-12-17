@@ -109,6 +109,7 @@ function boot() {
       sheet('reading.css'),
       sheet('atelier.css'),
       sheet('editions.css'),
+      sheet('composer.css'),
     );
     dock = shortcuts(launcher, live.signal, {
       get: () => book.current,
