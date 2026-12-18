@@ -94,8 +94,23 @@ function boot() {
   }
   function viewport() {
     const vv = window.visualViewport;
-    const height = vv && vv.scale === 1 ? vv.height : innerHeight;
-    prop('vh', Math.round(height) + 'px');
+    // Pin our own sheets to the visible window, including browser pan above a keyboard.
+    // Pinch zoom is handled by the UA and must never be mistaken for a keyboard.
+    const usable = vv && Math.abs(vv.scale - 1) < 0.01 && vv.height > 0;
+    const height = usable ? Math.min(innerHeight, Math.round(vv.height)) : innerHeight;
+    const offset = usable ? Math.max(0, Math.min(innerHeight - height, Math.round(vv.offsetTop))) : 0;
+    prop('vh', height + 'px');
+    prop('vt', offset + 'px');
+    prop('vb', innerHeight - height - offset + 'px');
+    // Only scroll our own panel. Leave the chat, page and native editors untouched.
+    const field = document.activeElement;
+    const panel = field?.closest?.('#tui-studio main, #tui-studio aside, #tui-layer');
+    if (panel && usable && field.matches('input:not([type=range]), textarea')) {
+      const f = field.getBoundingClientRect(),
+        p = panel.getBoundingClientRect();
+      const top = p.top + (panel.id === 'tui-layer' ? 58 : 0);
+      if (f.top < top || f.bottom > p.bottom) panel.scrollTop += (f.top + f.bottom - top - p.bottom) / 2;
+    }
     attr(
       'keyboard',
       book.current.chat && height < innerHeight - 100 && document.activeElement?.id === 'send_textarea'
@@ -159,7 +174,10 @@ function boot() {
     live.signal.addEventListener('abort', () => shell.disconnect(), { once: true });
     dark.addEventListener('change', apply, options);
     media.addEventListener('change', apply, options);
-    (window.visualViewport || window).addEventListener('resize', schedule, options);
+    window.addEventListener('resize', schedule, options);
+    window.addEventListener('pageshow', schedule, options);
+    for (const name of ['resize', 'scroll'])
+      window.visualViewport?.addEventListener(name, schedule, options);
     const input = document.querySelector('#send_textarea');
     for (const e of ['focus', 'blur']) input?.addEventListener(e, schedule, options);
     try {

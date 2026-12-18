@@ -114,8 +114,8 @@ const pages = {
   input: [
     '输入与快捷工具',
     'keyboard',
-    '手机输入栏 魔法棒 NY 双马尾 快捷回复 加号 ＋ 固定 排序',
-    'composer pins',
+    '手机输入栏 电脑 桌面 宽屏 平板 触屏 折叠屏 魔法棒 NY 双马尾 快捷回复 加号 ＋ 固定 排序',
+    'composer wideComposer pins',
   ],
   appearance: [
     '外观与导航',
@@ -143,6 +143,7 @@ const pages = {
 };
 const modes = { native: '配色原貌', system: '跟随系统', light: '浅色', dark: '深色' };
 const tray = { fold: '收进 ＋', strip: '单行快捷栏', native: '原生排列' };
+const wideTray = { auto: '自动', ...tray };
 const avatar = { auto: '跟随布局', top: '上方', side: '侧边', none: '隐藏' };
 const density = { normal: '标准', tight: '紧凑', loose: '宽松' };
 const details = (name, body) => `<details><summary>${name}</summary>${body}</details>`;
@@ -190,7 +191,7 @@ function directory(b, q = '') {
       ? `${s.size} px　·　${s.line} 倍行距　·　${typefaces[s.bodyFont]}`
       : '跟随酒馆正文',
     messages: `${formats[resolveFormat(s)]}　·　头像${s.avatar === 'auto' ? (s.layout === 'compact' ? '侧边' : '上方') : avatar[s.avatar]}　·　${density[s.density]}`,
-    input: tray[s.composer] + (s.pins.length ? '　·　固定 ' + s.pins.length + ' 项' : ''),
+    input: '窄屏 ' + tray[s.composer] + '　·　宽屏 ' + wideTray[s.wideComposer],
     appearance: themes[s.theme][0] + '　·　' + modes[s.mode] + '　·　' + navigations[s.navigation],
     pages: '世界书、角色、预设与插件样式',
     backup: '已存 ' + b.saved.length + ' 套　·　导入与导出',
@@ -260,8 +261,11 @@ function view(id, b, api) {
         sampleTool +
         group(
           '聊天底部',
-          select('composer', '手机输入栏', tray) +
-            note('点 ＋ 展开菜单和快捷回复，点输入框收起。仅在手机宽度下生效。'),
+          select('composer', '手机与窄屏', tray) +
+            select('wideComposer', '电脑与宽屏', wideTray) +
+            note(
+              '宽屏自动模式下，鼠标操作保留原生排列，触屏平板沿用窄屏设置。窗口宽度不超过 1000 像素时统一使用窄屏设置。',
+            ),
         ) +
         entry('pins', '只整理入口，不执行脚本') +
         note('停止生成、附件与脚本控制始终由酒馆管理。')
@@ -297,7 +301,7 @@ function view(id, b, api) {
             select('navigation', '导航方式', navigations) +
             toggle('hideBar', '聊天时隐藏顶栏'),
         ) +
-        note('通过扩展 → 拾光可切回双入口。系统接管时优先保留原生导航。') +
+        note('宽屏保留原生工具，双入口或右侧栏模式会增加 Aa 和侧栏按钮。系统接管时优先保留原生导航。') +
         entry('editions', editions[s.edition][0] + '　·　选择前预览') +
         entry('colors', '色值、取色器与对比度') +
         '<h4>配色</h4>' +
@@ -398,7 +402,8 @@ const fieldNames = {
   format: '消息样式',
   density: '消息间距',
   navigation: '导航',
-  composer: '手机输入栏',
+  composer: '窄屏输入栏',
+  wideComposer: '宽屏输入栏',
   illustration: '插画',
   enabled: '启用拾光',
   pins: '固定工具',
@@ -417,6 +422,7 @@ function describe(k, v) {
     format: formats,
     navigation: navigations,
     composer: tray,
+    wideComposer: wideTray,
     tools: { quiet: '折叠', normal: '原生', always: '常亮' },
     speed: { fine: '精致', balanced: '均衡', reduced: '轻量' },
     bodyFont: typefaces,

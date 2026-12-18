@@ -956,3 +956,32 @@
   appearance: auto;
   padding-inline: 3px;
 }
+
+#tui-studio {
+  inset-block: var(--tui-vt, 0px) var(--tui-vb, 0px);
+  max-width: calc(100% - var(--tui-left, 0px) - var(--tui-right, 0px));
+  inset-inline: var(--tui-left, 0px) var(--tui-right, 0px);
+}
+@media (pointer: coarse), (max-width: 620px) {
+  #tui-studio :is(input[type='text'], input[type='search'], input:not([type]), textarea, select) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 620px) {
+  #tui-studio {
+    padding-block: var(--tui-top, env(safe-area-inset-top, 0px))
+      var(--tui-bottom, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 319px) {
+  #tui-studio .tint {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px 98px 32px;
+  }
+  #tui-studio .tint input[type='text'] {
+    padding-inline: 3px;
+  }
+  #tui-studio .destination small {
+    overflow-wrap: anywhere;
+  }
+}

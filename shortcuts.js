@@ -14,6 +14,7 @@ export function shortcuts(launch, signal, api) {
   const updateComposer = composer(signal, api);
   const nav = document.querySelector('#top-settings-holder'),
     title = document.querySelector('#WorldInfo #WI_panel_pin_div')?.parentElement;
+  const desktop = matchMedia('(width > 1000px)');
   const hero = document.createElement('div');
   hero.id = 'tui-head';
   hero.innerHTML = `<button type="button" title="展开酒馆工具栏" aria-label="展开酒馆工具栏">${menu}</button><button type="button" id="tui-landscape" title="净读 · 暂时收起上下栏" aria-label="净读，暂时收起上下栏"><strong>拾光</strong><span>净读</span></button><button type="button" title="打开外观工作室" aria-label="打开外观工作室">${paint}</button>`;
@@ -36,6 +37,13 @@ export function shortcuts(launch, signal, api) {
   const paintButton = hero.lastElementChild;
   paintButton.id = 'tui-paint';
   hero.append(worldButton, aa, side);
+  if (nav && window.ResizeObserver) {
+    const fit = new ResizeObserver(([entry]) => {
+      hero.toggleAttribute('data-narrow', entry.contentRect.width < 458);
+    });
+    fit.observe(nav);
+    signal.addEventListener('abort', () => fit.disconnect(), { once: true });
+  }
   // Temporary reading mode never changes the saved layout or the input node.
   const root = document.documentElement,
     form = document.querySelector('#form_sheld'),
@@ -209,9 +217,14 @@ export function shortcuts(launch, signal, api) {
   scrim.id = 'tui-veil';
   scrim.onclick = () => close();
   const close = () => nav?.removeAttribute('data-tui-menu');
+  desktop.addEventListener('change', close, { signal });
   cover.lastElementChild.onclick = close;
   hero.firstElementChild.onclick = (e) => {
     e.stopPropagation();
+    if (desktop.matches) {
+      nav?.querySelector('.drawer-toggle>.drawer-icon')?.focus({ preventScroll: true });
+      return;
+    }
     nav?.setAttribute('data-tui-menu', '');
     if (!e.pointerType && e.detail === 0) cover.lastElementChild.focus({ preventScroll: true });
   };

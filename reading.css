@@ -196,7 +196,7 @@ html[data-tui-chat][data-tui='porcelain'] #chat > .mes:not(.smallSysMes) > .mesA
       inset: 0;
       display: flex;
       align-items: center;
-      padding: 0 10px;
+      padding: var(--tui-top) max(6px, var(--tui-right)) 0 max(6px, var(--tui-left));
       gap: 10px;
       background-color: var(--tui-surface);
       border-bottom: none;
@@ -423,7 +423,10 @@ html[data-tui-chat][data-tui-simple]
   > .drawer
   > .drawer-toggle
   > .drawer-icon {
-  min-height: 44px;
+  min-height: min(44px, var(--topBarBlockSize));
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 html[data-tui-chat][data-tui-art] #chat > .mes > .mes_block > .mes_text > details:not([class]) {
   background: var(--tui-material);

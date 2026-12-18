@@ -456,12 +456,6 @@ html[data-tui-layout='focus'] #sheld {
   html[data-tui-layout='focus'] #sheld {
     padding-top: env(safe-area-inset-top, 0px);
   }
-  html[data-tui-keyboard] #sheld {
-    max-height: calc(var(--tui-vh) - var(--topBarBlockSize));
-  }
-  html[data-tui-keyboard][data-tui-layout='focus'] #sheld {
-    max-height: var(--tui-vh);
-  }
 }
 @media (min-width: 1001px) {
   html[data-tui-chat] #chat > .mes:not(.smallSysMes) {
@@ -495,4 +489,28 @@ html[data-tui-chat] #top-settings-holder > .drawer > .drawer-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+html[data-tui] {
+  --tui-top: var(--tt-inset-top, env(safe-area-inset-top, 0px));
+  --tui-left: var(--tt-inset-left, env(safe-area-inset-left, 0px));
+  --tui-right: var(--tt-inset-right, env(safe-area-inset-right, 0px));
+  --tui-bottom: var(--tt-viewport-bottom-inset, env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 1000px), (pointer: coarse) {
+  html[data-tui-chat] #sheld {
+    box-sizing: border-box;
+    padding-inline: var(--tui-left) var(--tui-right);
+    padding-bottom: var(--tui-bottom);
+  }
+  html[data-tui-chat] #send_form #send_textarea {
+    font-size: max(16px, var(--tui-base));
+  }
+}
+html[data-tui-keyboard] #sheld {
+  max-height: calc(var(--tui-vh) + var(--tui-vt) - var(--topBarBlockSize));
+  padding-bottom: 0;
+}
+html[data-tui-keyboard]:is([data-tui-layout='focus'], [data-tui-read]) #sheld {
+  max-height: calc(var(--tui-vh) + var(--tui-vt));
 }

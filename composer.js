@@ -3,7 +3,9 @@ import { toolItems } from './pins.js';
 const bars = '#qr--bar,#qr-bar,#tt-custom-qr-strip,.qr--buttons';
 const actions = '.qr--button,button,[role=button],.menu_button';
 const reserved = '#nonQRFormItems,#chat_generation_status,#file_form,#dialogue_del_mes';
+// Same break point as the host. Touch-first tablets can keep their narrow arrangement.
 const mobile = '(max-width:1000px)';
+const touchWide = '(pointer:coarse) and (hover:none)';
 
 export function composer(signal, api) {
   const form = document.getElementById('send_form');
@@ -13,7 +15,8 @@ export function composer(signal, api) {
   const right = document.getElementById('rightSendForm');
   if (!form || !left || !right || !row || input?.parentElement !== row || row.parentElement !== form)
     return () => {};
-  const media = matchMedia(mobile);
+  const media = matchMedia(mobile),
+    touch = matchMedia(touchWide);
   let mode = 'native',
     running = false,
     frame = 0,
@@ -158,7 +161,7 @@ export function composer(signal, api) {
     delete form.dataset.tuiOpen;
   }
   function sync() {
-    if (!media.matches || mode === 'native') {
+    if (mode === 'native') {
       if (running) stop();
       return;
     }
@@ -202,10 +205,17 @@ export function composer(signal, api) {
     },
     { signal },
   );
-  media.addEventListener('change', sync, { signal });
-  signal.addEventListener('abort', stop, { once: true });
-  return (s) => {
-    const next = s.chat ? s.composer : 'native';
+  let state;
+  function update(s) {
+    state = s;
+    const narrow = media.matches || (s.wideComposer === 'auto' && touch.matches);
+    const next = !s.chat
+      ? 'native'
+      : narrow
+        ? s.composer
+        : s.wideComposer === 'auto'
+          ? 'native'
+          : s.wideComposer;
     const updated = pins !== s.pins.join(',');
     pins = s.pins.join(',');
     if (updated && running && mode === next) {
@@ -219,5 +229,11 @@ export function composer(signal, api) {
       mode = next;
       sync();
     }
+  }
+  const resize = () => {
+    if (state) update(state);
   };
+  for (const query of [media, touch]) query.addEventListener('change', resize, { signal });
+  signal.addEventListener('abort', stop, { once: true });
+  return update;
 }
