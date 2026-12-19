@@ -52,7 +52,7 @@ const labels = {
   gutter: '两侧边距',
   avatarSize: '头像尺寸',
   radius: '圆角',
-  opacity: '背景遮罩 %',
+  opacity: '遮罩',
 };
 const button = (act, label) => `<button type="button" data-act="${act}">${label}</button>`;
 const toggle = (k, label) =>
@@ -120,8 +120,8 @@ const pages = {
   appearance: [
     '外观与导航',
     'palette',
-    '配色 主题 明暗 夜间 深色 浅色 导航 原生顶栏 侧栏 界面字体 菜单 插画 隐藏顶栏 轻量 动效 性能',
-    'theme mode navigation layout illustration uiFont uiSize speed shadow radius roundOverride',
+    '配色 主题 明暗 夜间 深色 浅色 导航 原生顶栏 侧栏 界面字体 菜单 插画 背景 壁纸 透明度 遮罩 跟随酒馆背景 本地图片 隐藏顶栏 轻量 动效 性能',
+    'theme mode navigation layout background opacity illustration uiFont uiSize speed shadow radius roundOverride',
   ],
   pages: [
     '页面与插件',
@@ -142,6 +142,7 @@ const pages = {
   pins: ['常用工具顺序', 'thumbtack', '固定 NY 排序 快捷入口 取消固定', ''],
 };
 const modes = { native: '配色原貌', system: '跟随系统', light: '浅色', dark: '深色' };
+const backgrounds = { theme: '主题底色', host: '跟随酒馆背景', photo: '拾光自选图片' };
 const tray = { fold: '收进 ＋', strip: '单行快捷栏', native: '原生排列' };
 const wideTray = { auto: '自动', ...tray };
 const avatar = { auto: '跟随布局', top: '上方', side: '侧边', none: '隐藏' };
@@ -302,18 +303,19 @@ function view(id, b, api) {
             toggle('hideBar', '聊天时隐藏顶栏'),
         ) +
         note('宽屏保留原生工具，双入口或右侧栏模式会增加 Aa 和侧栏按钮。系统接管时优先保留原生导航。') +
+        group(
+          '聊天背景',
+          select('background', '背景来源', backgrounds) +
+            '<div id="tui-photo-controls"><input type="file" aria-label="本地背景" id="tui-pic" accept="image/png,image/jpeg,image/webp">' +
+            button('clearPic', '移除图片') + '</div>' +
+            ranges(['opacity']) +
+            '<p class="note" id="tui-bg-note"></p>' +
+            toggle('illustration', '主题风景插画'),
+        ) +
         entry('editions', editions[s.edition][0] + '　·　选择前预览') +
         entry('colors', '色值、取色器与对比度') +
         '<h4>配色</h4>' +
         samples() +
-        details(
-          '背景与插画',
-          toggle('illustration', '主题风景插画') +
-            note('背景图仅保留在当前账号，调低遮罩可见。') +
-            '<input type="file" aria-label="本地背景" id="tui-pic" accept="image/png,image/jpeg,image/webp">' +
-            ranges(['opacity']) +
-            button('clearPic', '移除图片'),
-        ) +
         details('界面字体与大小', select('uiFont', '界面字体', typefaces) + family + ranges(['uiSize'])) +
         details(
           '材质、动效与性能',
@@ -405,6 +407,7 @@ const fieldNames = {
   composer: '窄屏输入栏',
   wideComposer: '宽屏输入栏',
   illustration: '插画',
+  background: '背景来源',
   enabled: '启用拾光',
   pins: '固定工具',
   tints: '自定义颜色',
@@ -417,6 +420,7 @@ function describe(k, v) {
     edition: editions,
     layout: layouts,
     mode: modes,
+    background: backgrounds,
     avatar,
     density,
     format: formats,
@@ -482,7 +486,7 @@ export function studio(api) {
     for (const el of all('[data-num]'))
       el.value =
         s[el.dataset.num] +
-        (['line', 'scale', 'indent', 'opacity', 'weight'].includes(el.dataset.num) ? '' : ' px');
+        (el.dataset.num === 'opacity' ? '%' : ['line', 'scale', 'indent', 'weight'].includes(el.dataset.num) ? '' : ' px');
     for (const el of all('[data-theme]')) {
       const k = el.dataset.theme,
         c = palette({ ...s, theme: k }, night());
@@ -512,7 +516,7 @@ export function studio(api) {
         (['ink', 'speech', 'accent', 'muted', 'quote'].some((k) => min(k) < 4.5)
           ? '　有文字对比度偏低'
           : '') +
-        (api.hasPhoto() ? '　图片需复核' : '');
+        (s.background !== 'theme' ? '　图片需复核' : '');
     }
     if ($('#tui-family')) {
       $('#custom-family').hidden = !all('select[data-key]').some((el) => el.value === 'custom');
@@ -523,10 +527,24 @@ export function studio(api) {
         '实际显示为' +
         formats[resolveFormat(s)] +
         (s.format === 'auto' ? '，跟随' + editions[s.edition][0] : '，已手动指定');
+    const withImage = s.background === 'host' || (s.background === 'photo' && api.hasPhoto());
+    if ($('#tui-bg-note')) {
+      $('#tui-photo-controls').hidden = s.background !== 'photo';
+      $('[data-act=clearPic]').hidden = !api.hasPhoto();
+      $('#tui-bg-note').textContent = !s.chat
+        ? '请先在「页面与插件」开启聊天适配。'
+        : s.background === 'theme'
+          ? '主题底色会遮住酒馆壁纸。要显示原图，请选「跟随酒馆背景」。'
+          : !withImage
+            ? '请选择一张图片（最大 6 MB），压缩后保存在当前账号。'
+            : s.opacity === 100
+              ? '遮罩已完全挡住图片，请向左调低。'
+              : '向左看清图片，向右突出文字。0% 完全透明，100% 只显示底色。';
+    }
     for (const [k, hide] of [
       ['avatarSize', s.avatar === 'none'],
       ['radius', !s.roundOverride],
-      ['opacity', !api.hasPhoto()],
+      ['opacity', !withImage],
     ])
       if ($('[data-key="' + k + '"]')) $('[data-key="' + k + '"]').closest('label').hidden = hide;
     if (id === 'reading')
@@ -732,6 +750,8 @@ export function studio(api) {
     if (!k) return;
     if (k === 'hideBar') b.current.layout = t.checked ? 'focus' : 'full';
     else b.current[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? Number(t.value) : t.value;
+    if (k === 'background' && t.value !== 'theme' && b.current.opacity === 100)
+      b.current.opacity = defaults.opacity;
     commit(b, false, t.type === 'range' ? k : '');
     if (k === 'enabled' && !t.checked) d.close();
     if (k === 'navigation' && t.value === 'native') say('已切回原生顶栏，可从扩展进入拾光');
@@ -773,6 +793,11 @@ export function studio(api) {
         const data = await picture(t.files[0]);
         if (v === version && d.open) {
           api.setPhoto(data);
+          const next = api.get();
+          next.current.background = 'photo';
+          if (next.current.opacity === 100) next.current.opacity = defaults.opacity;
+          commit(next);
+          t.value = '';
           api.resetUndo();
           refresh();
           say('已设置背景，请调整遮罩');
@@ -898,6 +923,7 @@ export function studio(api) {
           return commit(b);
         case 'clearPic':
           api.setPhoto('');
+          $('#tui-pic').value = '';
           api.resetUndo();
           refresh();
           say('已移除背景');
@@ -953,7 +979,7 @@ export function studio(api) {
           if (str.length > 512000) throw Error();
           const raw = JSON.parse(str);
           if (!raw?.current && raw?.version !== 0) throw Error();
-          return compare(config(raw), '导入备份并替换所列设置');
+          return compare(config(raw, api.hasPhoto()), '导入备份并替换所列设置');
         }
         case 'resetPage':
           for (const k of pages[id][3].split(' ')) s[k] = structuredClone(defaults[k]);

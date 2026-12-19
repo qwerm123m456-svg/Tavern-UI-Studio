@@ -74,7 +74,17 @@ html[data-tui-chat] #chat {
   scrollbar-width: thin;
   scrollbar-color: var(--tui-edge) transparent;
 }
-html[data-tui-image] #chat {
+/* Let the host composite its own moving, per-chat or static wallpaper.
+   Never change opacity on the chat container or any message. */
+html[data-tui-chat][data-tui-image='host'] #sheld {
+  background: transparent;
+}
+html[data-tui-chat][data-tui-image='host'] #chat {
+  background: color-mix(in srgb, var(--tui-bg) var(--tui-opacity), transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-tui-chat][data-tui-image='photo'] #chat {
   background:
     linear-gradient(color-mix(in srgb, var(--tui-bg) var(--tui-opacity), transparent) 0 100%),
     var(--tui-photo) center / cover,

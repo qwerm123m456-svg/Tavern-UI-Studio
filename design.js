@@ -110,7 +110,7 @@ export const limits = {
   indent: [0, 3, 0.5],
   scale: [1, 1.8, 0.05],
   radius: [0, 28, 1],
-  opacity: [50, 100, 1],
+  opacity: [0, 100, 1],
 };
 export const defaults = {
   theme: 'plain',
@@ -144,7 +144,8 @@ export const defaults = {
   spacing: 0,
   indent: 0,
   scale: 1.25,
-  opacity: 100,
+  background: 'theme',
+  opacity: 58,
   radius: 12,
   roundOverride: false,
   shadow: true,
@@ -160,6 +161,7 @@ export const defaults = {
   ...Object.fromEntries(Object.keys(areas).map((k) => [k, true])),
 };
 export const enums = {
+  background: ['theme', 'host', 'photo'],
   theme: Object.keys(themes),
   navigation: ['dual', 'native', 'side'],
   composer: ['fold', 'strip', 'native'],
@@ -246,7 +248,7 @@ export function settings(input) {
     tints: structuredClone(input.tints || {}),
   };
 }
-export function config(raw = { version: 1 }) {
+export function config(raw = { version: 1 }, hasPhoto = false) {
   if (!record(raw)) fail();
   if (raw.version === 0 && Object.keys(raw).every((k) => ['version', 'theme', 'layout'].includes(k)))
     raw = { version: 1, current: { theme: raw.theme, layout: raw.layout } };
@@ -266,6 +268,12 @@ export function config(raw = { version: 1 }) {
     fail();
   function upgrade(value) {
     const s = settings(value);
+    // Old backups did not identify the image source. Keep an existing local
+    // picture, without ever revealing a previously hidden host wallpaper.
+    if (!Object.hasOwn(value, 'background')) {
+      if (hasPhoto) s.background = 'photo';
+      else if (s.opacity === 100) s.opacity = defaults.opacity;
+    }
     if (raw.version === 1) {
       if (s.layout === 'bubble' && s.format === 'auto') s.format = 'bubble';
       if (s.format === 'compact' || (s.edition === 'lanes' && s.format === 'auto')) {

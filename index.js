@@ -53,7 +53,13 @@ function boot() {
     warning = '';
   const safe = /^data:image\/jpeg;base64,[a-zA-Z0-9+/=]{1,160000}$/;
   try {
-    book = config(ctx.extensionSettings[key]);
+    const pic = ctx.accountStorage?.getItem(photoKey);
+    if (safe.test(pic)) photo = pic;
+  } catch {
+    photo = '';
+  }
+  try {
+    book = config(ctx.extensionSettings[key], !!photo);
   } catch {
     book = config();
     warning = '配置无效，已使用默认值。未自动覆盖原配置。';
@@ -180,12 +186,6 @@ function boot() {
       window.visualViewport?.addEventListener(name, schedule, options);
     const input = document.querySelector('#send_textarea');
     for (const e of ['focus', 'blur']) input?.addEventListener(e, schedule, options);
-    try {
-      const pic = ctx.accountStorage?.getItem(photoKey);
-      if (safe.test(pic)) photo = pic;
-    } catch {
-      photo = '';
-    }
   }
   function apply() {
     const s = book.current;
@@ -224,8 +224,9 @@ function boot() {
     attr('layout', s.chat && s.layout);
     attr('expand', s.world && s.expand ? '' : false);
     attr('avatar', s.chat && (s.avatar === 'auto' ? (s.layout === 'compact' ? 'side' : 'top') : s.avatar));
-    attr('image', s.chat && photo ? '' : false);
-    prop('photo', photo ? `url("${photo}")` : 'none');
+    const local = s.background === 'photo' && !!photo;
+    attr('image', s.chat && (local || s.background === 'host') ? s.background : false);
+    prop('photo', local ? `url("${photo}")` : 'none');
     if (s.watch) logs.start();
     else if (logs.count) logs.clear();
     if (s.chat && s.layout === 'focus') {
